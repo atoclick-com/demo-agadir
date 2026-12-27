@@ -1,0 +1,158 @@
+/* Colours come from the workshop's own facade: lime wall, slate gate, beech inside. */
+:root {
+  --wall: #E4E2EC;
+  --pave: #BDB8C9;
+  --gate: #4A495A;
+  --ink: #272633;
+  --beech: #DDB27C;
+  --beech-deep: #C99655;
+  --display: Kufam, "Arial Black", sans-serif;
+  --body: "Readex Pro", system-ui, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.75rem); font-weight: 700; }
+p { max-width: 34em; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.demo { max-width: none; background: var(--ink); color: #fff; text-align: center; font-size: .8125rem; padding: .4rem 1rem; }
+.btn { display: inline-block; background: var(--ink); color: #fff; font: 600 1rem/1 var(--body); padding: 1.1rem 1.5rem; text-decoration: none; transition: background .2s; }
+.btn:hover { background: var(--gate); }
+
+/* ---------- Journey: facade, through the gate, into the workshop ---------- */
+.journey { height: 620vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.interior, .wall, .hero { position: absolute; inset: 0; }
+.interior { background: linear-gradient(var(--beech) 0 72%, var(--beech-deep) 72%); }
+.wall { background: linear-gradient(var(--wall) 0 90%, var(--pave) 90%); }
+.gate { position: absolute; left: 0; top: 0; transform-origin: 0 0; perspective: 1500px; pointer-events: none; }
+.leaf { position: absolute; top: 0; width: 50%; height: 100%; backface-visibility: visible; }
+.leaf svg { display: block; width: 100%; height: 100%; }
+.leaf-a { left: 0; transform-origin: 0 50%; }
+.leaf-b { right: 0; transform-origin: 100% 50%; }
+
+.hero { display: grid; grid-template: auto 1fr / 1fr 1.05fr; column-gap: clamp(2rem, 5vw, 5rem); padding: 0 var(--pad); }
+.top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; }
+.tel { font-weight: 600; text-decoration: none; }
+.lang { background: none; border: 0; color: inherit; font: 600 1rem var(--body); padding: .6rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.hero-text { align-self: center; padding-bottom: 10svh; display: grid; gap: 1.6rem; justify-items: start; }
+.sign { display: block; width: fit-content; border-block: .07em solid; font-size: clamp(3.4rem, 8.2vw, 8rem); font-weight: 900; line-height: .92; letter-spacing: -.03em; padding-block: .14em .12em; text-transform: uppercase; }
+.sign-sub { display: block; font-size: clamp(1.1rem, 2vw, 1.75rem); font-weight: 500; margin-top: .8rem; }
+.gate-slot { align-self: end; height: 72svh; margin-bottom: 10svh; }
+
+.steps { list-style: none; padding: 0; }
+.steps li { position: absolute; inset-inline-start: var(--pad); top: 50%; width: min(24rem, 34vw); translate: 0 -50%; opacity: 0; }
+.steps h2 { margin-bottom: 1rem; }
+
+/* ---------- 3D furniture ---------- */
+.view3d { perspective: 1700px; }
+.interior .view3d { position: absolute; inset-block: 0; inset-inline: 36% 0; }
+.scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; direction: ltr; --solid: 1; --plan: 0; }
+.part { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.face { position: absolute; border: 1px solid rgb(39 38 51 / .55); }
+.face::before { content: ""; position: absolute; inset: 0; opacity: var(--solid); background: linear-gradient(var(--shade), var(--shade)), var(--tex, none), var(--col); background-size: auto, 300px 300px, auto; }
+.f-front { --shade: transparent; }
+.f-top { --shade: rgb(255 255 255 / .22); }
+.f-left { --shade: rgb(30 20 40 / .1); }
+.f-right, .f-bottom { --shade: rgb(30 20 40 / .3); }
+.f-back { --shade: rgb(30 20 40 / .42); }
+.m-carcass { --col: #EFEAE2; }
+.m-top { --col: #F4F2F0; }
+.m-splash { --col: #CFC9D6; }
+.m-plinth { --col: #3A3947; }
+.m-front { --col: var(--front); --tex: var(--front-tex); }
+.m-wood { --col: var(--upper); --tex: var(--grain); }
+.dim { position: absolute; border: 0 solid var(--ink); opacity: var(--plan); font: 600 22px/1 var(--body); display: grid; place-items: center; }
+.dim-w { border-width: 0 2px 2px; height: 14px; padding-top: 62px; }
+.dim-h { border-width: 2px 2px 2px 0; width: 14px; }
+.dim-h span { rotate: -90deg; translate: 34px 0; white-space: nowrap; }
+.part.drop { animation: drop .55s cubic-bezier(.2, .9, .3, 1) backwards; }
+@keyframes drop { from { translate: 0 -90px; } }
+
+/* ---------- Planks ---------- */
+.works { background: var(--wall); padding: clamp(5rem, 12vw, 10rem) 0; overflow-x: clip; }
+.works h2 { padding: 0 var(--pad); margin-bottom: clamp(2rem, 5vw, 4rem); }
+.planks { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.plank { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 3rem; min-height: clamp(7rem, 13vw, 11rem); padding: 1.5rem var(--pad); background: var(--grain-h), var(--col); background-size: 900px 300px, auto; will-change: transform; }
+.plank h3 { font-size: clamp(1.6rem, 4.4vw, 3.9rem); font-weight: 700; }
+.plank p { width: 22em; }
+.plank:nth-child(odd) { margin-inline-end: 9vw; }
+.plank:nth-child(even) { margin-inline-start: 9vw; }
+.beech { --col: #DDB27C; }
+.oak { --col: #CDA876; }
+.walnut { --col: #5F4031; color: #fff; }
+.slate { background: var(--gate); color: #fff; }
+
+/* ---------- Configurator ---------- */
+.config { display: grid; grid-template-columns: 1.35fr 1fr; min-height: 100svh; background: linear-gradient(var(--beech) 0 78%, var(--beech-deep) 78%); }
+.config .view3d { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; min-height: 26rem; }
+.config .view3d:active { cursor: grabbing; }
+.panel { background: #F6F5F9; padding: clamp(2rem, 5vw, 4.5rem) var(--pad) ; display: grid; align-content: center; gap: 1.4rem; }
+.panel h2 { font-size: clamp(1.8rem, 3.2vw, 2.75rem); }
+fieldset { border: 0; padding: 0; }
+legend, .range { font-weight: 600; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: .75rem; }
+.swatch { cursor: pointer; font-size: .875rem; line-height: 1.3; }
+.swatch input { position: absolute; opacity: 0; }
+.swatch i { display: block; height: 4.5rem; margin-bottom: .5rem; background: var(--tex, none), var(--col); background-size: 200px; }
+.swatch input:checked + i { outline: 3px solid var(--ink); outline-offset: 3px; }
+.swatch input:focus-visible + i { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.range { display: flex; justify-content: space-between; }
+input[type=range] { width: 100%; accent-color: var(--ink); height: 2rem; }
+.check { display: flex; gap: .7rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.check input { width: 1.3rem; height: 1.3rem; accent-color: var(--ink); }
+.panel .btn { text-align: center; }
+.note { font-size: .875rem; }
+
+/* ---------- Reviews and contact ---------- */
+.reviews { background: var(--ink); color: #fff; padding: clamp(5rem, 11vw, 9rem) var(--pad); display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem clamp(3rem, 8vw, 8rem); align-items: end; }
+.reviews blockquote p { font: 500 clamp(1.8rem, 4.2vw, 3.6rem)/1.2 var(--display); max-width: 16em; margin-bottom: 1.5rem; }
+.reviews-side { display: grid; gap: 1.5rem; }
+.reviews a { color: var(--beech); font-weight: 600; }
+.reviews :focus-visible { outline-color: var(--beech); }
+.contact { padding: clamp(5rem, 11vw, 9rem) var(--pad); display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem clamp(3rem, 8vw, 8rem); align-items: end; }
+.bigtel { display: block; width: fit-content; font: 900 clamp(2.4rem, 7vw, 6rem)/1.2 var(--display); letter-spacing: -.03em; text-decoration: none; margin-block: 1rem; white-space: nowrap; }
+.bigtel:hover { color: var(--gate); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .8rem 0; border-top: 1px solid rgb(39 38 51 / .3); text-align: start; font-weight: 400; }
+td { text-align: end; }
+.status { font-weight: 600; margin-bottom: 1rem; }
+.mobilebar { display: none; }
+
+[dir=rtl] h1, [dir=rtl] h2, [dir=rtl] h3 { line-height: 1.35; }
+
+@media (max-width: 800px) {
+  .hero { grid-template: auto auto 1fr / 1fr; }
+  .top { padding: .5rem 0; }
+  .hero-text { padding: .5rem 0 1.5rem; gap: 1rem; align-self: start; }
+  .sign { font-size: clamp(2.8rem, 15.5vw, 6rem); }
+  .gate-slot { height: auto; align-self: stretch; margin-bottom: 10svh; }
+  .interior { background: linear-gradient(var(--beech) 0 64%, var(--beech-deep) 64%); }
+  .interior .view3d { inset: 4% 0 38%; }
+  .steps li { top: auto; bottom: 6.5rem; translate: none; width: auto; inset-inline-end: var(--pad); }
+  .steps h2 { margin-bottom: .5rem; }
+  .config, .reviews, .contact { grid-template-columns: 1fr; }
+  .config .view3d { min-height: 21rem; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .contact { padding-bottom: 9rem; }
+  .mobilebar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; inset: auto 0 0; z-index: 10; background: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+  .mobilebar a { color: #fff; text-align: center; font-weight: 600; text-decoration: none; padding: 1rem; }
+  .mobilebar a + a { border-inline-start: 1px solid rgb(255 255 255 / .25); }
+  .mobilebar :focus-visible { outline-color: var(--beech); outline-offset: -5px; }
+}
+
+/* Reduced motion: same content, laid out as normal sections. */
+.static { scroll-behavior: auto; }
+.static .journey, .static .stage { height: auto; position: relative; }
+.static .stage { display: flex; flex-direction: column; }
+.static .wall { height: 100svh; }
+.static .hero { position: relative; height: 100svh; }
+.static .gate { background: var(--beech); }
+.static .interior { position: relative; order: 2; padding: 4rem var(--pad); background: var(--beech); }
+.static .interior .view3d { display: none; }
+.static .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+.static .steps li { position: static; opacity: 1; translate: none; width: auto; }
+.static .part.drop { animation: none; }

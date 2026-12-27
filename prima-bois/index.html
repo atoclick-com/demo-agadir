@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prima Bois, menuiserie à Agadir (maquette)</title>
+<meta name="description" content="Maquette de site pour Prima Bois, atelier de menuiserie à Agadir&nbsp;: étude, fabrication et pose.">
+<meta name="theme-color" content="#E4E2EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;700;900&family=Readex+Pro:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo" data-i18n="demo">Maquette de démonstration, site non officiel</p>
+
+<main>
+  <section class="journey" id="journey">
+    <div class="stage">
+
+      <div class="interior">
+        <div class="view3d" id="journeyView" aria-hidden="true"></div>
+        <ol class="steps">
+          <li>
+            <h2 data-i18n="s1t">L’étude</h2>
+            <p data-i18n="s1p">Vos mesures, vos envies, puis un plan. Rien n’est coupé avant.</p>
+          </li>
+          <li>
+            <h2 data-i18n="s2t">La fabrication</h2>
+            <p data-i18n="s2p">Caissons, façades, plan de travail&nbsp;: chaque pièce sort de l’atelier, rue Ennakhil.</p>
+          </li>
+          <li>
+            <h2 data-i18n="s3t">La pose</h2>
+            <p data-i18n="s3p">Tout se remet en place chez vous, au bon endroit.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wall" id="wall"></div>
+      <div class="gate" id="gate" aria-hidden="true">
+        <div class="leaf leaf-a"></div>
+        <div class="leaf leaf-b"></div>
+      </div>
+
+      <div class="hero" id="hero">
+        <header class="top">
+          <a class="tel" href="tel:+212528230623" dir="ltr">05 28 23 06 23</a>
+          <button class="lang" id="lang" type="button" lang="ar">العربية</button>
+        </header>
+        <div class="hero-text">
+          <h1><span class="sign" dir="ltr">Prima Bois</span> <span class="sign-sub" data-i18n="sub">Menuiserie industrielle à Agadir</span></h1>
+          <p data-i18n="lead">Cuisines, meubles et pièces sur mesure. Un seul atelier pour l’étude, la fabrication et la pose.</p>
+          <a class="btn" href="#cuisine" data-i18n="cta">Composer ma cuisine</a>
+        </div>
+        <div class="gate-slot" id="gateSlot"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="works">
+    <h2 data-i18n="wt">Ce qui sort de l’atelier</h2>
+    <ul class="planks">
+      <li class="plank walnut"><h3 data-i18n="w1t">Cuisines équipées</h3><p data-i18n="w1p">Meubles bas, meubles hauts et colonnes, à la taille de votre pièce.</p></li>
+      <li class="plank beech"><h3 data-i18n="w2t">Salons marocains</h3><p data-i18n="w2p">Dessus en hêtre, coupés à vos mesures exactes.</p></li>
+      <li class="plank oak"><h3 data-i18n="w3t">Meubles et décoration</h3><p data-i18n="w3p">Pour la maison, dessinés avec vous.</p></li>
+      <li class="plank slate"><h3 data-i18n="w4t">Pièces uniques ou séries</h3><p data-i18n="w4p">Un seul exemplaire, ou plusieurs identiques.</p></li>
+    </ul>
+  </section>
+
+  <section class="config" id="cuisine">
+    <div class="view3d" id="configView" role="img" aria-label="Aperçu 3D de la cuisine"></div>
+    <form class="panel" id="form">
+      <h2 data-i18n="ct">Composez votre cuisine</h2>
+      <p data-i18n="cp">Un premier aperçu pour lancer la discussion. Faites glisser le meuble pour le tourner.</p>
+
+      <fieldset>
+        <legend data-i18n="cf">Finition</legend>
+        <div class="swatches" id="swatches"></div>
+      </fieldset>
+
+      <label class="range" for="width">
+        <span data-i18n="cw">Largeur du mur</span>
+        <output id="widthOut" for="width" dir="ltr">240 cm</output>
+      </label>
+      <input id="width" type="range" min="120" max="360" step="60" value="240">
+
+      <label class="check"><input id="uppers" type="checkbox" checked> <span data-i18n="cu">Avec meubles hauts</span></label>
+
+      <a class="btn" id="send" target="_blank" rel="noopener" data-i18n="cs">Envoyer sur WhatsApp</a>
+      <p class="note" data-i18n="cn">Finitions données en exemple, à confirmer avec l’atelier.</p>
+    </form>
+  </section>
+
+  <section class="reviews">
+    <blockquote>
+      <p lang="fr" dir="ltr">«&nbsp;Les prix sont abordables et le service est juste magnifique.&nbsp;»</p>
+      <footer data-i18n="rq">Yassir A., avis Google</footer>
+    </blockquote>
+    <div class="reviews-side">
+      <p data-i18n="rs">Un autre client raconte ses dessus en hêtre pour un salon marocain&nbsp;: commandés un vendredi, terminés le mardi matin.</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Prima+Bois+21+Rue+Ennakhil+Agadir" target="_blank" rel="noopener" data-i18n="rl">4,9 sur 5, voir les 49 avis Google</a></p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div>
+      <h2 data-i18n="kt">Passez à l’atelier</h2>
+      <a class="bigtel" href="tel:+212528230623" dir="ltr">05 28 23 06 23</a>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Prima+Bois+21+Rue+Ennakhil+Agadir" target="_blank" rel="noopener" data-i18n="ka">21 rue Ennakhil, Agadir 80000</a></p>
+    </div>
+    <div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <table>
+        <tbody>
+          <tr><th scope="row" data-i18n="h1">Lundi à vendredi</th><td dir="ltr">08:00 – 18:00</td></tr>
+          <tr><th scope="row" data-i18n="h2">Samedi</th><td dir="ltr">08:00 – 13:00</td></tr>
+          <tr><th scope="row" data-i18n="h3">Dimanche</th><td data-i18n="closed">Fermé</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<nav class="mobilebar" aria-label="Contact">
+  <a href="tel:+212528230623" data-i18n="mb1">Appeler</a>
+  <a href="#cuisine" data-i18n="mb2">Ma cuisine</a>
+</nav>
+
+<script src="logic.js"></script>
+<script src="i18n.js"></script>
+<script src="kitchen.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
