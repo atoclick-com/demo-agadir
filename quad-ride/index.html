@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agadir Quad and Ride Experience (maquette)</title>
+<meta name="description" content="Maquette de site : Agadir Quad and Ride Experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Sora:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Orange quads, dunes and the ocean, as in their photos. The sky goes from noon to sunset as you scroll. */
+:root { --bg: #F6B66B; --ink: #2B1608; --btn: #2B1608; --btn-ink: #fff; --display: Anybody, sans-serif; --body: Sora, sans-serif; }
+h1, h2 { font-stretch: 140%; font-weight: 900; letter-spacing: -.02em; }
+.ride { height: 520vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#dunes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.top, .stage article, .say { position: relative; z-index: 2; }
+.say, .stage article { position: absolute; inset: 5.5rem var(--pad) auto; }
+.say { display: grid; gap: 1.2rem; }
+h1 { font-size: clamp(2.7rem, 9.6vw, 9.5rem); line-height: .86; text-transform: uppercase; }
+.say p, .stage article p { font-size: 1.2rem; font-weight: 600; max-width: 26em; }
+.stage article { opacity: 0; visibility: hidden; }
+.stage article h2 { font-size: clamp(2.4rem, 8vw, 7.5rem); line-height: .9; margin-bottom: 1rem; }
+.plan { background: #2B1608; color: #FFE8CC; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 6rem; }
+.plan form { display: grid; gap: 1.8rem; }
+fieldset { border: 0; padding: 0; }
+legend, .count { font-weight: 700; margin-bottom: .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; padding: .8rem 1.2rem; background: #ffffff1c; cursor: pointer; font-weight: 600; }
+.chips input:checked + span { background: #FF8A1F; color: #2B1608; }
+.chips input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+.count { display: flex; align-items: center; justify-content: space-between; max-width: 20rem; }
+.count button { width: 3rem; height: 3rem; border: 0; background: #ffffff1c; font-size: 1.4rem; cursor: pointer; }
+.count output { font: 900 2rem/1 var(--display); min-width: 2ch; text-align: center; }
+.count div { display: flex; gap: 1rem; align-items: center; }
+.plan .btn { background: #FF8A1F; color: #2B1608; }
+.word { background: #FFE8CC; }
+.word p { font: 700 clamp(1.4rem, 3.2vw, 2.6rem)/1.3 var(--display); max-width: 24em; }
+.word p + p { font: 600 1rem/1.6 var(--body); margin-top: 1.4rem; }
+@media (max-width: 800px) { .plan { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ride { height: auto; } .stage { position: relative; height: auto; min-height: 100svh; padding-bottom: 45svh; } .say, .stage article { position: relative; inset: auto; padding: 1rem var(--pad); opacity: 1; visibility: visible; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="ride" id="ride">
+    <div class="stage">
+      <canvas id="dunes" aria-hidden="true"></canvas>
+      <header class="top"></header>
+      <div class="say">
+        <h1 dir="ltr">Agadir Quad &amp; Ride</h1>
+        <p data-t="lead">Le quad, les dunes et l’océan, au départ d’Agadir.</p>
+        <a class="btn" href="#plan" data-t="cta">Composer ma sortie</a>
+      </div>
+      <article><h2 data-t="a">Quad</h2><p data-t="a2">Un guide devant, le désert autour, la mer au bout.</p></article>
+      <article><h2 data-t="b">Dromadaire</h2><p data-t="b2">Plus lent, plus haut, avec la même vue.</p></article>
+      <article><h2 data-t="c">Sandboard</h2><p data-t="c2">La première descente fait rire tout le monde.</p></article>
+      <article><h2 data-t="d">Thé à la menthe</h2><p data-t="d2">On s’assoit, on regarde le soleil descendre.</p></article>
+    </div>
+  </section>
+
+  <section class="sec plan" id="plan">
+    <div><h2 data-t="pt">Votre sortie, en un message</h2><p data-t="pp" style="margin-top:1.2rem">Choisissez, envoyez. L’équipe confirme l’horaire et le prix sur WhatsApp.</p></div>
+    <form id="form">
+      <fieldset><legend data-t="p1">Activités</legend><div class="chips">
+        <label><input type="checkbox" name="act" value="0" checked><span data-t="q0">Quad</span></label>
+        <label><input type="checkbox" name="act" value="1"><span data-t="q1">Dromadaire</span></label>
+        <label><input type="checkbox" name="act" value="2"><span data-t="q2">Sandboard</span></label></div></fieldset>
+      <fieldset><legend data-t="p2">Moment</legend><div class="chips">
+        <label><input type="radio" name="when" value="0"><span data-t="w0">Matin</span></label>
+        <label><input type="radio" name="when" value="1"><span data-t="w1">Après-midi</span></label>
+        <label><input type="radio" name="when" value="2" checked><span data-t="w2">Coucher de soleil</span></label></div></fieldset>
+      <div class="count"><span data-t="p3">Personnes</span><div><button type="button" data-d="-1" aria-label="−1">−</button><output id="n">2</output><button type="button" data-d="1" aria-label="+1">+</button></div></div>
+      <a class="btn" data-wa target="_blank" rel="noopener" data-t="p4">Envoyer sur WhatsApp</a>
+    </form>
+  </section>
+
+  <section class="sec word">
+    <p data-t="r">Quad, premier essai de sandboard, puis thé marocain face au paysage : c’est la journée que racontent les voyageurs.</p>
+    <p data-t="r2">4,9 sur 5, 88 avis Google</p>
+  </section>
+</main>
+<script src="../shared/logic.js"></script>
+<script src="../shared/site.js"></script>
+<script>
+const all = [['00:00', '24:00']];
+const WORDS = {
+  fr: { act: ['quad', 'dromadaire', 'sandboard'], when: ['le matin', 'l’après-midi', 'au coucher du soleil'], text: (a, w, n) => `Bonjour, je voudrais réserver : ${a}.\nMoment : ${w}\nPersonnes : ${n}` },
+  en: { act: ['quad biking', 'camel ride', 'sandboarding'], when: ['morning', 'afternoon', 'sunset'], text: (a, w, n) => `Hello, I would like to book: ${a}.\nTime: ${w}\nPeople: ${n}` },
+};
+let people = 2;
+const site = startSite({
+  tel: '06 81 61 11 67', mobile: true, maps: 'Agadir Quad & Ride Experience', second: 'en',
+  address: { fr: 'Agadir Center, Agadir 80000', en: 'Agadir Center, Agadir 80000' },
+  hours: { 0: all, 1: all, 2: all, 3: all, 4: all, 5: all, 6: all },
+  message: l => { const f = new FormData($('#form')), w = WORDS[l], a = f.getAll('act').map(i => w.act[i]).join(', '); return w.text(a || w.act[0], w.when[f.get('when')], people); },
+  dict: {
+    lead: 'Quad bikes, dunes and the ocean, starting from Agadir.', cta: 'Plan my ride', a: 'Quad', a2: 'A guide ahead, desert all around, the sea at the end.', b: 'Camel ride', b2: 'Slower, higher, same view.', c: 'Sandboarding', c2: 'The first slide makes everyone laugh.', d: 'Mint tea', d2: 'Sit down and watch the sun go.',
+    pt: 'Your ride, in one message', pp: 'Choose and send. The team confirms time and price on WhatsApp.', p1: 'Activities', q0: 'Quad', q1: 'Camel', q2: 'Sandboard', p2: 'Time of day', w0: 'Morning', w1: 'Afternoon', w2: 'Sunset', p3: 'People', p4: 'Send on WhatsApp',
+    r: 'Quad biking, a first go at sandboarding, then Moroccan tea with a view: that is the day travellers describe.', r2: '4.9 out of 5, 88 Google reviews',
+  },
+});
+$('#form').addEventListener('input', site.refresh);
+$('#form').addEventListener('submit', e => e.preventDefault());
+$$('[data-d]').forEach(b => b.addEventListener('click', () => { people = clamp(people + Number(b.dataset.d), 1, 20); $('#n').value = people; site.refresh(); }));
+
+/* Dunes */
+const cv = $('#dunes'), g = cv.getContext('2d');
+let W, H, p = 0, seen = true, raf = 0;
+const hex = (a, b, t) => 'rgb(' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), t))).join() + ')';
+const LAYERS = [ // height, size, speed, noon, sunset
+  [.60, .045, .12, '#EFC48C', '#C9705A'], [.68, .06, .3, '#E9AE68', '#B4573F'], [.80, .075, 1, '#DE9443', '#8F3F2B'],
+];
+const ridge = (l, x) => H * (l[0] + l[1] * (Math.sin(x * .0021 + l[2] * 5) * .7 + Math.sin(x * .0057 + l[2] * 9) * .3));
+function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+function wheel(x, r, turn) {
+  g.fillStyle = '#1C1410'; g.beginPath(); g.arc(x, -r, r, 0, 7); g.fill();
+  g.strokeStyle = '#8E8379'; g.lineWidth = r * .16;
+  for (let k = 0; k < 3; k++) { const a = turn + k * 1.047; g.beginPath(); g.moveTo(x - Math.cos(a) * r * .5, -r - Math.sin(a) * r * .5); g.lineTo(x + Math.cos(a) * r * .5, -r + Math.sin(a) * r * .5); g.stroke(); }
+}
+function quad(x, y, a, s, turn) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.lineJoin = g.lineCap = 'round';
+  wheel(-36, 19, turn); wheel(38, 19, turn);
+  g.fillStyle = '#F26A12'; g.beginPath(); g.moveTo(-62, -40); g.quadraticCurveTo(-36, -54, -12, -42); g.lineTo(12, -42); g.lineTo(22, -54); g.quadraticCurveTo(52, -52, 64, -34); g.lineTo(48, -40); g.lineTo(18, -26); g.lineTo(-16, -26); g.lineTo(-40, -42); g.fill();
+  g.fillStyle = '#1C1410'; g.fillRect(-34, -54, 40, 9);
+  g.strokeStyle = '#1C1410'; g.lineWidth = 5; g.beginPath(); g.moveTo(26, -50); g.lineTo(16, -72); g.stroke();
+  g.strokeStyle = '#2E4A66'; g.lineWidth = 15; g.beginPath(); g.moveTo(-14, -60); g.lineTo(8, -52); g.lineTo(6, -30); g.stroke();
+  g.strokeStyle = '#F4EFE8'; g.lineWidth = 19; g.beginPath(); g.moveTo(-14, -64); g.lineTo(-7, -90); g.stroke();
+  g.lineWidth = 8; g.beginPath(); g.moveTo(-6, -90); g.lineTo(4, -74); g.lineTo(17, -73); g.stroke();
+  g.fillStyle = '#D92B1C'; g.beginPath(); g.arc(-2, -112, 14, 0, 7); g.fill(); g.fillStyle = '#1C1410'; g.fillRect(2, -117, 12, 8);
+  g.restore();
+}
+// the vehicle follows the scene named in the title
+function camel(x, y, a, s, turn) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.lineJoin = g.lineCap = 'round';
+  const c = '#8A5A33', st = Math.sin(turn * .35) * 9;
+  g.strokeStyle = c; g.lineWidth = 9;
+  [[-34, st], [-24, -st], [24, st], [34, -st]].forEach(([k, d]) => { g.beginPath(); g.moveTo(k, -62); g.lineTo(k + d * .3, -32); g.lineTo(k + d, -3); g.stroke(); });
+  g.fillStyle = c; g.beginPath(); g.moveTo(-46, -66); g.quadraticCurveTo(-44, -92, -22, -94); g.quadraticCurveTo(-2, -126, 16, -94); g.quadraticCurveTo(44, -92, 44, -72); g.quadraticCurveTo(20, -52, -20, -54); g.quadraticCurveTo(-44, -54, -46, -66); g.fill();
+  g.lineWidth = 13; g.beginPath(); g.moveTo(38, -78); g.quadraticCurveTo(68, -70, 68, -112); g.stroke();
+  g.lineWidth = 12; g.beginPath(); g.moveTo(68, -116); g.lineTo(86, -111); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.moveTo(-45, -72); g.lineTo(-54, -48); g.moveTo(64, -120); g.lineTo(60, -127); g.stroke();
+  g.fillStyle = '#C0263A'; g.beginPath(); g.moveTo(-20, -96); g.quadraticCurveTo(-2, -128, 15, -97); g.lineTo(20, -68); g.lineTo(-22, -68); g.fill();
+  g.strokeStyle = '#2E4A66'; g.lineWidth = 12; g.beginPath(); g.moveTo(-2, -116); g.lineTo(12, -100); g.lineTo(12, -76); g.stroke();
+  g.strokeStyle = '#F4EFE8'; g.lineWidth = 18; g.beginPath(); g.moveTo(-3, -120); g.lineTo(-1, -144); g.stroke();
+  g.lineWidth = 7; g.beginPath(); g.moveTo(0, -142); g.lineTo(20, -124); g.stroke();
+  g.fillStyle = '#6B3F22'; g.beginPath(); g.arc(1, -164, 11, 0, 7); g.fill(); g.strokeStyle = '#1F5E8C'; g.lineWidth = 9; g.beginPath(); g.arc(1, -167, 9, 3.1, 6.3); g.stroke();
+  g.restore();
+}
+function boarder(x, y, a, s) {
+  g.save(); g.translate(x, y - 4 * s); g.rotate(a); g.scale(s, s); g.lineJoin = g.lineCap = 'round';
+  g.strokeStyle = '#F26A12'; g.lineWidth = 8; g.beginPath(); g.moveTo(-58, -6); g.quadraticCurveTo(-50, 0, 0, 0); g.quadraticCurveTo(50, 0, 60, -8); g.stroke();
+  g.strokeStyle = '#2E4A66'; g.lineWidth = 13; g.beginPath(); g.moveTo(-24, -8); g.lineTo(-20, -36); g.lineTo(-4, -56); g.lineTo(18, -36); g.lineTo(24, -8); g.stroke();
+  g.strokeStyle = '#F4EFE8'; g.lineWidth = 20; g.beginPath(); g.moveTo(-4, -62); g.lineTo(4, -92); g.stroke();
+  g.lineWidth = 8; g.beginPath(); g.moveTo(-44, -98); g.lineTo(2, -90); g.lineTo(44, -80); g.stroke();
+  g.fillStyle = '#6B3F22'; g.beginPath(); g.arc(9, -114, 12, 0, 7); g.fill(); g.strokeStyle = '#D92B1C'; g.lineWidth = 9; g.beginPath(); g.arc(9, -117, 9, 3.1, 6.3); g.stroke();
+  g.restore();
+}
+function tea(x, y, s) {
+  g.save(); g.translate(x, y + 6 * s); g.scale(s, s); g.lineJoin = g.lineCap = 'round';
+  g.fillStyle = '#C0263A'; g.beginPath(); g.ellipse(20, 0, 120, 13, 0, 0, 7); g.fill();
+  g.fillStyle = '#E8B04A'; g.beginPath(); g.ellipse(40, -8, 62, 8, 0, 0, 7); g.fill();
+  g.fillStyle = '#EDE7DD'; g.beginPath(); g.moveTo(-6, -14); g.quadraticCurveTo(-18, -46, 8, -62); g.lineTo(28, -62); g.quadraticCurveTo(52, -46, 40, -14); g.fill();
+  g.beginPath(); g.moveTo(6, -65); g.quadraticCurveTo(18, -90, 30, -65); g.fill(); g.beginPath(); g.arc(18, -84, 5, 0, 7); g.fill();
+  g.strokeStyle = '#EDE7DD'; g.lineWidth = 8; g.beginPath(); g.moveTo(42, -30); g.quadraticCurveTo(62, -34, 66, -62); g.stroke();
+  g.lineWidth = 6; g.beginPath(); g.moveTo(-8, -24); g.quadraticCurveTo(-36, -36, -4, -54); g.stroke();
+  [72, 92].forEach(k => { g.fillStyle = '#5E8C3A'; g.fillRect(k - 7, -30, 14, 20); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(k - 7, -36, 14, 26); });
+  g.restore();
+}
+function paint(now) {
+  const t = ease(p), scene = p < .37 ? 0 : p < .58 ? 1 : p < .79 ? 2 : 3, run = p * 5200 + (still || scene === 3 ? 0 : now * .06);
+  const sky = g.createLinearGradient(0, 0, 0, H * .62);
+  sky.addColorStop(0, hex('#8CCBEA', '#F2906B', t)); sky.addColorStop(1, hex('#E3F2F2', '#FFD27A', t));
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.fillStyle = hex('#FFF6D8', '#FFF0B8', t); g.beginPath(); g.arc(W * .8, H * mix(.2, .53, t), Math.min(W, H) * mix(.055, .1, t), 0, 7); g.fill();
+  g.fillStyle = hex('#3F93B8', '#7C5A86', t); g.fillRect(0, H * .53, W, H * .2);
+  LAYERS.forEach((l, i) => {
+    const off = run * l[2];
+    g.fillStyle = hex(l[3], l[4], t); g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W + 12; x += 12) g.lineTo(x, ridge(l, x + off));
+    g.lineTo(W + 12, H); g.fill();
+    if (i < 2) return;
+    const s = clamp(W / 900, .62, 1.25), x = W * (W < 800 ? .42 : .36), y = ridge(l, x + off), a = Math.atan2(ridge(l, x + off + 40 * s) - ridge(l, x + off - 40 * s), 80 * s);
+    g.fillStyle = hex('#F3CE98', '#C97C58', t);
+    for (let k = 0; k < 16 && scene % 2 === 0; k++) { const age = ((run * .012 + k * .37) % 6) / 6, dx = x - 55 * s - age * 190 * s; g.globalAlpha = (1 - age) * .5; g.beginPath(); g.arc(dx, ridge(l, dx + off) - age * 34 * s * (1 + (k % 3) * .4), (5 + age * 20) * s, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    if (scene === 0) quad(x, y + 2, a, s, run * .05); else if (scene === 1) camel(x, y + 2, a, s, run * .05); else if (scene === 2) boarder(x, y, a, s); else tea(x, y, s);
+  });
+}
+function loop(now) { paint(now); raf = seen && !still ? requestAnimationFrame(loop) : 0; }
+const say = $('.say'), cards = $$('.stage article');
+size();
+if (still) { p = .4; paint(0); addEventListener('resize', () => { size(); paint(0); }); }
+else {
+  onProgress($('#ride'), v => {
+    p = v;
+    const set = (el, o) => { el.style.opacity = o; el.style.visibility = o ? 'visible' : 'hidden'; };
+    set(say, 1 - clamp((v - .07) / .06));
+    cards.forEach((c, i) => { const a = .16 + i * .21, o = Math.min(clamp((v - a) / .035), i === 3 ? 1 : 1 - clamp((v - a - .165) / .035)); set(c, o); c.style.translate = `0 ${(1 - o) * 24}px`; });
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+  addEventListener('resize', size);
+}
+</script>
+</body>
+</html>
