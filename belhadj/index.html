@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Auto École Belhadj, permis de conduire à Agadir (maquette)</title>
+<meta name="description" content="Maquette de site : Auto École Belhadj, permis de conduire à Agadir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Yellow, red and navy come from their own sign. */
+:root { --bg: #FFE100; --ink: #17204F; --red: #D7141A; --btn: #17204F; --btn-ink: #fff; --display: Rubik, sans-serif; --body: Rubik, sans-serif; }
+.hero { min-height: calc(100svh - 2rem); display: grid; grid-template-rows: auto 1fr; }
+.say { padding: 1rem var(--pad) 3rem; align-self: end; display: grid; gap: 1.5rem; }
+h1 { font-size: clamp(3.6rem, 17.5vw, 18rem); font-weight: 900; line-height: .8; letter-spacing: -.055em; color: var(--red); }
+h1 span { display: block; font-size: .3em; letter-spacing: -.03em; color: var(--ink); line-height: 1.15; }
+.row { display: grid; grid-template-columns: 1.4fr auto; gap: 1.5rem 3rem; align-items: center; }
+.row p { font-size: 1.25rem; font-weight: 500; }
+.road { position: relative; height: 3000px; overflow: hidden; }
+.road svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#car { position: absolute; inset: 0 auto auto 0; width: 64px; height: 116px; margin: -58px 0 0 -32px; will-change: transform; }
+.stop { position: absolute; width: min(24rem, 36vw); display: grid; gap: 1rem; justify-items: start; }
+.stop svg { position: static; width: 8.5rem; height: 8.5rem; }
+.stop h2 { font-weight: 900; letter-spacing: -.03em; }
+.quiz { background: #fff; display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem 6rem; align-items: center; }
+.quiz svg { width: min(100%, 22rem); height: auto; display: block; margin: auto; }
+.answers { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.answers button { text-align: start; padding: 1.1rem 1.3rem; background: #EEF0F8; border: 0; font-weight: 500; cursor: pointer; }
+.answers button:hover:enabled { background: #DDE1F2; }
+.answers .good { background: #0E7A45; color: #fff; }
+.answers .bad { background: var(--red); color: #fff; }
+#next { margin-top: 1.25rem; }
+#say { font-weight: 700; min-height: 1.6em; margin-top: 1rem; }
+.word { background: var(--ink); color: #fff; }
+.word p { font: 700 clamp(1.6rem, 4vw, 3.4rem)/1.2 var(--display); max-width: 20em; letter-spacing: -.02em; }
+[dir=rtl] .word p { line-height: 1.45; letter-spacing: 0; }
+.word p + p { font: 500 1rem/1.6 var(--body); color: var(--bg); margin-top: 1.5rem; }
+@media (max-width: 800px) { .row, .quiz { grid-template-columns: 1fr; } .hero .say { padding-bottom: 6rem; align-self: center; } h1 { font-size: 21.5vw; } .road { height: 2700px; } .stop { width: 54vw; } .stop svg { width: 6rem; height: 6rem; } #car { width: 44px; height: 80px; margin: -40px 0 0 -22px; } .quiz svg { width: 13rem; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <header class="top"></header>
+    <div class="say">
+      <h1 dir="ltr"><span>Auto École</span>Belhadj</h1>
+      <div class="row"><p data-t="lead">Le code expliqué clairement, la conduite avec un moniteur patient, avenue Al Manara.</p><a class="btn" href="tel:+212525266954" data-t="cta">M’inscrire par téléphone</a></div>
+    </div>
+  </section>
+
+  <section class="road" id="road">
+    <svg id="roadSvg" aria-hidden="true"><path id="tar" fill="none" stroke="#3B3F52"/><path id="dash" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="34 30"/></svg>
+    <svg id="car" viewBox="0 0 64 116" aria-hidden="true"><rect x="0" y="20" width="9" height="22" rx="3" fill="#111"/><rect x="55" y="20" width="9" height="22" rx="3" fill="#111"/><rect x="0" y="78" width="9" height="22" rx="3" fill="#111"/><rect x="55" y="78" width="9" height="22" rx="3" fill="#111"/><rect x="4" y="2" width="56" height="112" rx="17" fill="#fff"/><path d="M12 38q20-13 40 0l-4 15H16z" fill="#17204F"/><path d="M16 88h32l3 11q-19 8-38 0z" fill="#17204F"/><rect x="17" y="56" width="30" height="29" rx="4" fill="#E9ECF5"/><rect x="20" y="63" width="24" height="14" rx="2" fill="#D7141A"/><path d="M9 9l10-4v5l-9 5zM55 9L45 5v5l9 5z" fill="#FFE100"/></svg>
+    <div class="stop" data-at=".14" data-side="end">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="8" fill="#1B4FA0"/><path d="M22 28q16-7 28 3 12-10 28-3v44q-16-6-28 3-12-9-28-3zM50 31v44" fill="#fff" stroke="#1B4FA0" stroke-width="3"/></svg>
+      <h2 data-t="a">Le code</h2><p data-t="a2">La théorie, expliquée jusqu’à ce que ce soit simple.</p></div>
+    <div class="stop" data-at=".42" data-side="start">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1B4FA0"/><path d="M50 78V38M34 50l16-20 16 20" fill="none" stroke="#fff" stroke-width="10"/></svg>
+      <h2 data-t="b">La conduite</h2><p data-t="b2">Avec un moniteur qui prend le temps.</p></div>
+    <div class="stop" data-at=".7" data-side="end">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5l45 45-45 45L5 50z" fill="#fff" stroke="#17204F" stroke-width="3"/><path d="M50 21l29 29-29 29-29-29z" fill="#F6B800"/></svg>
+      <h2 data-t="c">L’examen</h2><p data-t="c2">Vous y allez préparé, à votre rythme.</p></div>
+  </section>
+
+  <section class="sec quiz">
+    <div id="sign"></div>
+    <div><h2 data-t="qt">Et vous, vous connaissez ?</h2><div class="answers" id="answers"></div><p id="say" aria-live="polite"></p><button class="btn" id="next" type="button" data-t="qn">Panneau suivant</button></div>
+  </section>
+
+  <section class="sec word">
+    <p data-t="r">Certains y ont passé tous leurs permis, et y envoient maintenant leurs amis et leur famille.</p>
+    <p data-t="r2">4,9 sur 5, 159 avis Google</p>
+  </section>
+</main>
+<script src="../shared/logic.js"></script>
+<script src="../shared/site.js"></script>
+<script>
+const split = [['08:30', '12:30'], ['14:30', '19:00']];
+const SIGNS = [
+  { svg: '<path d="M30 3h40l27 27v40L70 97H30L3 70V30z" fill="#C8102E" stroke="#fff" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,Arial" font-weight="900" font-size="28" fill="#fff">STOP</text>', good: 0,
+    fr: ['Je m’arrête complètement, puis je cède le passage', 'Je ralentis et je passe', 'Je m’arrête seulement s’il y a une voiture'], ar: ['أقف تمامًا ثم أعطي الأسبقية', 'أخفف السرعة وأمر', 'أقف فقط إذا كانت هناك سيارة'] },
+  { svg: '<circle cx="50" cy="50" r="47" fill="#C8102E"/><rect x="18" y="41" width="64" height="18" fill="#fff"/>', good: 1,
+    fr: ['Stationnement interdit', 'Sens interdit', 'Route barrée aux piétons'], ar: ['ممنوع الوقوف', 'ممنوع المرور في هذا الاتجاه', 'ممنوع على الراجلين'] },
+  { svg: '<path d="M50 92L4 10h92z" fill="#fff" stroke="#C8102E" stroke-width="11" stroke-linejoin="round"/>', good: 2,
+    fr: ['Danger, virage', 'J’ai la priorité', 'Je cède le passage'], ar: ['خطر، منعرج', 'لي الأسبقية', 'أعطي الأسبقية'] },
+];
+const QUIZ = { fr: { ok: 'Exact.', no: 'Pas tout à fait. La bonne réponse est en vert.' }, ar: { ok: 'صحيح.', no: 'ليس تمامًا. الجواب الصحيح بالأخضر.' } };
+let q = 0, lang = 'fr';
+function ask() {
+  const s = SIGNS[q];
+  $('#sign').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${s.svg}</svg>`;
+  $('#say').textContent = '';
+  $('#answers').innerHTML = s[lang].map(a => `<button type="button">${a}</button>`).join('');
+  $$('#answers button').forEach((b, i, all) => b.addEventListener('click', () => {
+    all.forEach(x => { x.disabled = true; });
+    all[s.good].classList.add('good');
+    if (i !== s.good) b.classList.add('bad');
+    $('#say').textContent = QUIZ[lang][i === s.good ? 'ok' : 'no'];
+  }));
+}
+$('#next').addEventListener('click', () => { q = (q + 1) % SIGNS.length; ask(); });
+startSite({
+  tel: '05 25 26 69 54', maps: 'Auto École Belhadj Av. Al Manara Agadir', second: 'ar',
+  address: { fr: 'Avenue Al Manara, Agadir 80000', ar: 'شارع المنارة، أكادير 80000' },
+  hours: { 1: split, 2: split, 3: split, 4: [['08:30', '19:00']], 5: split, 6: [['09:00', '13:00']] },
+  onLang: l => { lang = l; ask(); setTimeout(layRoad); },
+  dict: {
+    lead: 'قانون السير بشرح واضح، والسياقة مع مدرب صبور، في شارع المنارة.', cta: 'سجّل عبر الهاتف',
+    a: 'قانون السير', a2: 'النظري، نشرحه حتى يصبح سهلًا.', b: 'السياقة', b2: 'مع مدرب يأخذ وقته معك.', c: 'الامتحان', c2: 'تذهب إليه مستعدًا، وعلى إيقاعك.',
+    qt: 'وأنت، هل تعرفها؟', qn: 'العلامة التالية', r: 'منهم من حصل هنا على كل رخصه، واليوم يرسل إلينا أصدقاءه وعائلته.', r2: '4,9 من 5، 159 تقييمًا على Google',
+  },
+});
+
+/* Road drawn to the real width, so the car can follow it exactly */
+const road = $('#road'), tar = $('#tar'), car = $('#car');
+let length = 0;
+function layRoad() {
+  const W = road.clientWidth, H = road.clientHeight, small = W < 800, rtl = document.documentElement.dir === 'rtl';
+  const X = v => (rtl ? 1 - v : v) * W, L = X(small ? .16 : .24), R = X(small ? .84 : .76), h = H / 3.4;
+  const d = `M${X(.5)} -80 C${X(.5)} ${h * .25} ${L} ${h * .2} ${L} ${h * .75} S${R} ${h * 1.1} ${R} ${h * 1.65} S${L} ${h * 2.05} ${L} ${h * 2.6} S${X(.5)} ${H - 120} ${X(.5)} ${H + 90}`;
+  tar.setAttribute('d', d); $('#dash').setAttribute('d', d);
+  tar.setAttribute('stroke-width', small ? 84 : 132);
+  length = tar.getTotalLength();
+  $$('.stop').forEach(s => { s.style.top = `${s.dataset.at * 100}%`; s.style.insetInline = s.dataset.side === 'end' ? `auto ${small ? 6 : 10}%` : `${small ? 6 : 10}% auto`; });
+  drive();
+}
+function drive() {
+  if (!length) return;
+  const r = road.getBoundingClientRect(), target = clamp(innerHeight * .55 - r.top, 0, r.height);
+  // the path always goes down, so find the point at that height by halving
+  let a = 0, b = length;
+  for (let i = 0; i < 18; i++) { const m = (a + b) / 2; tar.getPointAtLength(m).y < target ? a = m : b = m; }
+  const p = tar.getPointAtLength(a), n = tar.getPointAtLength(Math.min(length, a + 4));
+  car.style.transform = `translate(${p.x}px,${p.y}px) rotate(${Math.atan2(n.y - p.y, n.x - p.x) * 57.3 + 90}deg)`;
+}
+if (still) layRoad(); else onProgress(road, drive);
+addEventListener('resize', layRoad);
+</script>
+</body>
+</html>
