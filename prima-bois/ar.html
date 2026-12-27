@@ -29,8 +29,90 @@
 <section class="sec intro"><h2>نجارة الخشب في أكادير، من الرسم إلى التركيب</h2><div><p>Prima Bois نجارة صناعية في 21 زنقة النخيل بأكادير. تعمل مع أصحاب المنازل ومع المهنيين الذين يحتاجون إلى قطع كثيرة متشابهة.</p>
 <p>يذكر الزبائن في تقييماتهم أمرين أكثر من غيرهما: احترام الوقت وجودة التشطيب، مثل أسطح خشب الزان للصالون المغربي.</p>
 <p>عندك رسم أو صورة أو مجرد فكرة؟ تعال إلى الورشة بالقياسات. نختار الخشب معًا ونحدد الثمن، ثم يبدأ العمل.</p></div></section>
-<style>.go3d{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem 5rem;align-items:end}@media(max-width:800px){.go3d{grid-template-columns:1fr}}</style>
-<section class="sec dark go3d"><h2>ركّب مطبخك بتقنية 3D</h2><div><p>غيّر العرض واللون والخزائن العلوية، ثم أدر المطبخ بإصبعك.</p><a class="btn" href="cuisine-3d/#cuisine" style="margin-top:1.5rem">افتح المطبخ ثلاثي الأبعاد</a></div></section>
+<style>
+:root { --beech: #DDB27C; --beech-deep: #C99655; }
+.view3d { perspective: 1700px; }
+.scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; direction: ltr; --solid: 1; --plan: 0; }
+.part { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.face { position: absolute; border: 1px solid rgb(39 38 51 / .55); }
+.face::before { content: ""; position: absolute; inset: 0; opacity: var(--solid); background: linear-gradient(var(--shade), var(--shade)), var(--tex, none), var(--col); background-size: auto, 300px 300px, auto; }
+.f-front { --shade: transparent; }
+.f-top { --shade: rgb(255 255 255 / .22); }
+.f-left { --shade: rgb(30 20 40 / .1); }
+.f-right, .f-bottom { --shade: rgb(30 20 40 / .3); }
+.f-back { --shade: rgb(30 20 40 / .42); }
+.m-carcass { --col: #EFEAE2; }
+.m-top { --col: #F4F2F0; }
+.m-splash { --col: #CFC9D6; }
+.m-plinth { --col: #3A3947; }
+.m-front { --col: var(--front); --tex: var(--front-tex); }
+.m-wood { --col: var(--upper); --tex: var(--grain); }
+.dim { position: absolute; border: 0 solid var(--ink); opacity: var(--plan); font: 600 22px/1 var(--body); display: grid; place-items: center; }
+.dim-w { border-width: 0 2px 2px; height: 14px; padding-top: 62px; }
+.dim-h { border-width: 2px 2px 2px 0; width: 14px; }
+.dim-h span { rotate: -90deg; translate: 34px 0; white-space: nowrap; }
+.part.drop { animation: drop .55s cubic-bezier(.2, .9, .3, 1) backwards; }
+@keyframes drop { from { translate: 0 -90px; } }
+.config { display: grid; grid-template-columns: 1.35fr 1fr; min-height: 100svh; background: linear-gradient(var(--beech) 0 78%, var(--beech-deep) 78%); }
+.config .view3d { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; min-height: 26rem; }
+.config .view3d:active { cursor: grabbing; }
+.panel { background: #F6F5F9; padding: clamp(2rem, 5vw, 4.5rem) var(--pad) ; display: grid; align-content: center; gap: 1.4rem; }
+.panel h2 { font-size: clamp(1.8rem, 3.2vw, 2.75rem); }
+fieldset { border: 0; padding: 0; }
+legend, .range { font-weight: 600; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: .75rem; }
+.swatch { cursor: pointer; font-size: .875rem; line-height: 1.3; }
+.swatch input { position: absolute; opacity: 0; }
+.swatch i { display: block; height: 4.5rem; margin-bottom: .5rem; background: var(--tex, none), var(--col); background-size: 200px; }
+.swatch input:checked + i { outline: 3px solid var(--ink); outline-offset: 3px; }
+.swatch input:focus-visible + i { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.range { display: flex; justify-content: space-between; }
+input[type=range] { width: 100%; accent-color: var(--ink); height: 2rem; }
+.check { display: flex; gap: .7rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.check input { width: 1.3rem; height: 1.3rem; accent-color: var(--ink); }
+.panel .btn { text-align: center; }
+.note { font-size: .875rem; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+@media (max-width: 800px) { .config { grid-template-columns: 1fr; } .config .view3d { min-height: 21rem; } .swatches { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<section class="config" id="cuisine">
+  <div class="view3d" id="configView" role="img" aria-label="معاينة ثلاثية الأبعاد للمطبخ"></div>
+  <form class="panel" id="form">
+    <h2>صمّم مطبخك</h2>
+    <p>صورة أولية لنبدأ الحديث. اسحب المطبخ لتديره.</p>
+    <fieldset><legend>اللون والخشب</legend><div class="swatches" id="swatches"></div></fieldset>
+    <label class="range" for="width"><span>عرض الحائط</span><output id="widthOut" for="width" dir="ltr">240 cm</output></label>
+    <input id="width" type="range" min="120" max="360" step="60" value="240">
+    <label class="check"><input id="uppers" type="checkbox" checked> <span>مع خزائن علوية</span></label>
+    <a class="btn" id="send" href="https://wa.me/" target="_blank" rel="noopener">أرسل عبر واتساب</a>
+    <p class="note">الألوان أمثلة فقط، ويتم تأكيدها مع الورشة.</p>
+  </form>
+</section>
+<script src="kitchen.js"></script>
+<script>addEventListener('DOMContentLoaded', () => {
+const WHATSAPP_NUMBER = ''; // e.g. '2126XXXXXXXX'. Empty: the visitor picks the chat.
+const ar = document.documentElement.lang === 'ar', view = $('#configView');
+const NAMES = ar ? { pearl: 'لاكيه لؤلؤي', beech: 'زان', oak: 'بلوط', walnut: 'جوز' } : { pearl: 'Laqué perle', beech: 'Hêtre', oak: 'Chêne', walnut: 'Noyer' };
+const text = (f, w, up) => ar ? `السلام عليكم Prima Bois، أريد عرض ثمن لمطبخ.\nالعرض: ${w} سم\nاللون: ${f}\nخزائن علوية: ${up ? 'نعم' : 'لا'}` : `Bonjour Prima Bois, je voudrais un devis pour une cuisine.\nLargeur : ${w} cm\nFinition : ${f}\nMeubles hauts : ${up ? 'oui' : 'non'}`;
+document.documentElement.style.setProperty('--grain', makeGrain(false));
+$('#swatches').innerHTML = Object.entries(FINISHES).map(([id, f], i) => `<label class="swatch"><input type="radio" name="finish" value="${id}" ${i ? '' : 'checked'}><i style="--col:${f.front};--tex:${f.grain ? 'var(--grain)' : 'none'}"></i>${NAMES[id]}</label>`).join('');
+let yaw = -28, preview;
+function render(drop) {
+  const finish = $('#form').elements.finish.value, width = Number($('#width').value), uppers = $('#uppers').checked;
+  preview = createKitchen(view, { widthCm: width, uppers, finish, drop: drop && !still });
+  preview.pose({ yaw });
+  $('#widthOut').value = `${width} cm`;
+  $('#send').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text(NAMES[finish], width, uppers))}`;
+}
+$('#form').addEventListener('input', e => render(e.target.name !== 'finish'));
+$('#form').addEventListener('submit', e => e.preventDefault());
+view.addEventListener('pointerdown', e => view.setPointerCapture(e.pointerId));
+view.addEventListener('pointermove', e => { if (view.hasPointerCapture(e.pointerId)) { yaw = clamp(yaw + e.movementX * .35, -60, 60); preview.pose({ yaw }); } });
+addEventListener('resize', () => preview.pose({ yaw }));
+render(false);
+// the pieces fall into place the first time the section is seen
+new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); render(true); } }, { threshold: .35 }).observe(view);
+});</script>
 
 <section class="svc" aria-label="خدماتنا"><article><img src="https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&amp;fit=crop&amp;q=72&amp;w=1600" srcset="https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&amp;fit=crop&amp;q=72&amp;w=700 700w, https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&amp;fit=crop&amp;q=72&amp;w=1100 1100w, https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&amp;fit=crop&amp;q=72&amp;w=1600 1600w, https://images.unsplash.com/photo-1759147960461-b74a7e9a75d4?auto=format&amp;fit=crop&amp;q=72&amp;w=2200 2200w" sizes="100vw" alt="مطبخ على المقاس في أكادير" loading="lazy"><h3>مطابخ على المقاس</h3><p>خزائن سفلية وعلوية وأعمدة بمقاس غرفتك بالضبط.</p></article>
 <article><img src="https://images.unsplash.com/photo-1683115100702-af818681184d?auto=format&amp;fit=crop&amp;q=72&amp;w=1600" srcset="https://images.unsplash.com/photo-1683115100702-af818681184d?auto=format&amp;fit=crop&amp;q=72&amp;w=700 700w, https://images.unsplash.com/photo-1683115100702-af818681184d?auto=format&amp;fit=crop&amp;q=72&amp;w=1100 1100w, https://images.unsplash.com/photo-1683115100702-af818681184d?auto=format&amp;fit=crop&amp;q=72&amp;w=1600 1600w, https://images.unsplash.com/photo-1683115100702-af818681184d?auto=format&amp;fit=crop&amp;q=72&amp;w=2200 2200w" sizes="100vw" alt="صالون مغربي من الخشب" loading="lazy"><h3>صالونات مغربية</h3><p>قواعد وأسطح من خشب الزان، مقطوعة على طول جدرانك.</p></article>
