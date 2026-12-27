@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clim Am, climatisation à Agadir (maquette)</title>
+<meta name="description" content="Maquette de site : Clim Am, climatisation à Agadir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* One idea: the visitor turns the thermostat and the whole page cools down. --c goes from 0 (40°) to 1 (18°). */
+:root { --c: 0; --now: color-mix(in oklab, #BDE7FF calc(var(--c) * 100%), #FF8B45); --bg: var(--now); --ink: #0E2233; --btn: #0E2233; --btn-ink: #fff; --display: Alexandria, sans-serif; --body: Alexandria, sans-serif; }
+h1, h2 { font-weight: 800; letter-spacing: -.045em; }
+.hero { min-height: calc(100svh - 2rem); display: grid; grid-template: auto 1fr / 1fr 1fr; position: relative; overflow: hidden; }
+.top { grid-column: 1 / -1; }
+.say { padding: 0 var(--pad) 4rem; align-self: center; display: grid; gap: 1.5rem; }
+h1 { font-size: clamp(3.8rem, 11vw, 11rem); line-height: .85; }
+.dialbox { align-self: center; justify-self: center; width: min(86%, 34rem, 66svh); padding-bottom: 3rem; }
+#dial { display: block; width: 100%; touch-action: none; cursor: grab; }
+#dial:active { cursor: grabbing; }
+#temp { width: 100%; accent-color: var(--ink); height: 2.5rem; }
+.dialbox label { font-weight: 700; display: block; text-align: center; }
+.unit { background: #EDF3F7; display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem 6rem; align-items: center; }
+.unit svg { width: 100%; height: auto; }
+.unit ul { list-style: none; padding: 0; margin-top: 2rem; }
+.unit li { padding: 1.1rem 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1.2fr; gap: .3rem 1.5rem; }
+.unit h3 { font-size: 1.25rem; line-height: 1.3; }
+.sos { background: #0E2233; color: #fff; }
+.sos p { font: 700 clamp(1.6rem, 4vw, 3.3rem)/1.25 var(--display); letter-spacing: -.03em; max-width: 20em; }
+[dir=rtl] .sos p { line-height: 1.5; letter-spacing: 0; }
+.sos p + p { font: 500 1rem/1.6 var(--body); letter-spacing: 0; margin: 1.5rem 0 2rem; }
+.sos .btn { background: #BDE7FF; color: #0E2233; }
+@media (max-width: 800px) { .hero { grid-template: auto auto 1fr / 1fr; } .say { padding-bottom: 1rem; gap: 1rem; } .dialbox { width: min(74%, 40svh); padding-bottom: 5rem; } .unit { grid-template-columns: 1fr; } .unit li { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <header class="top"></header>
+    <div class="say">
+      <h1 dir="ltr">Clim Am</h1>
+      <p data-t="lead">Climatisation, ventilation et froid à Agadir : installation, entretien et dépannage.</p>
+      <a class="btn" data-wa target="_blank" rel="noopener" data-t="cta">Demander un technicien</a>
+    </div>
+    <div class="dialbox">
+      <svg id="dial" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <label for="temp" data-t="turn">Trop chaud ? Tournez.</label>
+      <input id="temp" type="range" min="18" max="40" value="40" dir="ltr">
+    </div>
+  </section>
+
+  <section class="sec unit">
+    <svg viewBox="0 0 560 420" aria-hidden="true">
+      <rect x="20" y="20" width="520" height="350" rx="14" fill="#fff" stroke="#0E2233" stroke-width="5"/><rect x="60" y="370" width="70" height="30" fill="#0E2233"/><rect x="430" y="370" width="70" height="30" fill="#0E2233"/>
+      <g id="fans"></g>
+    </svg>
+    <div>
+      <h2 data-t="wt">Du split de la chambre au toit de l’immeuble</h2>
+      <ul>
+        <li><h3 data-t="a">Installation</h3><p data-t="a2">Splits et groupes extérieurs, pour maisons et entreprises.</p></li>
+        <li><h3 data-t="b">Ventilation</h3><p data-t="b2">Gaines et réseaux d’air, posés proprement au plafond.</p></li>
+        <li><h3 data-t="c">Plancher chauffant</h3><p data-t="c2">Pour l’hiver, sans radiateur.</p></li>
+        <li><h3 data-t="d">Dépannage</h3><p data-t="d2">On cherche la panne, on la répare, on vous conseille.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sos">
+    <p data-t="r">Un client appelle un samedi après-midi. L’équipe se déplace sans tarder, répare et le conseille.</p>
+    <p data-t="r2">D’après l’un des 35 avis Google</p>
+    <a class="btn" data-wa target="_blank" rel="noopener" data-t="cta2">Décrire ma panne</a>
+  </section>
+</main>
+<script src="../shared/logic.js"></script>
+<script src="../shared/site.js"></script>
+<script>
+const day = [['09:00', '16:00']];
+startSite({
+  tel: '06 61 68 44 80', mobile: true, maps: 'Ste Clim Am Rue 813 Agadir', second: 'ar',
+  address: { fr: 'N° 31, rue 813, près de l’école Al Maghrib Al Arabi, Agadir 80000', ar: 'رقم 31، زنقة 813، قرب مدرسة المغرب العربي، أكادير 80000' },
+  hours: { 1: day, 2: day, 3: day, 4: day, 5: day, 6: [['09:00', '13:00']] },
+  message: l => l === 'ar' ? 'السلام عليكم Clim Am، أحتاج إلى تقني.\nالمشكل: ' : 'Bonjour Clim Am, j’ai besoin d’un technicien.\nMon problème : ',
+  dict: {
+    lead: 'تكييف وتهوية وتبريد في أكادير: تركيب وصيانة وإصلاح.', cta: 'اطلب تقنيًا', turn: 'الجو حار؟ أدر الزر.',
+    wt: 'من مكيف الغرفة إلى سطح العمارة', a: 'التركيب', a2: 'مكيفات ووحدات خارجية، للمنازل والشركات.', b: 'التهوية', b2: 'قنوات هواء مركبة بإتقان في السقف.', c: 'التدفئة الأرضية', c2: 'للشتاء، دون مشعاع.', d: 'الإصلاح', d2: 'نبحث عن العطل ونصلحه وننصحك.',
+    r: 'زبون اتصل مساء يوم سبت. تنقّل الفريق دون تأخير، وأصلح العطل وقدّم له النصيحة.', r2: 'حسب واحد من 35 تقييمًا على Google', cta2: 'صف المشكل',
+  },
+});
+
+/* Thermostat: 270° arc, 40° on the left, 18° on the right */
+const dial = $('#dial'), temp = $('#temp');
+const pt = (r, deg) => [200 + r * Math.cos(deg * Math.PI / 180), 200 + r * Math.sin(deg * Math.PI / 180)];
+const angle = c => 135 + c * 270;
+dial.innerHTML = '<circle cx="200" cy="200" r="150" fill="#fff"/>' + Array.from({ length: 45 }, (_, i) => { const a = angle(i / 44), [x, y] = pt(168, a), [u, v] = pt(192, a); return `<path class="tick" d="M${x} ${y}L${u} ${v}" stroke="#0E2233" stroke-width="6"/>`; }).join('') + '<g id="knob"><circle cx="200" cy="78" r="13" fill="#0E2233"/></g><text id="deg" x="208" y="236" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="112" letter-spacing="-6" fill="#0E2233"></text>';
+const ticks = $$('.tick');
+function setTemp(v) {
+  const c = (40 - v) / 22;
+  temp.value = v;
+  document.documentElement.style.setProperty('--c', c);
+  $('#deg').textContent = `${Math.round(v)}°`;
+  $('#knob').setAttribute('transform', `rotate(${angle(c) + 90} 200 200)`);
+  ticks.forEach((t, i) => t.setAttribute('opacity', i / 44 <= c ? 1 : .22));
+}
+let touched = false;
+temp.addEventListener('input', () => { touched = true; setTemp(Number(temp.value)); });
+function turn(e) {
+  const r = dial.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI;
+  setTemp(40 - clamp((((a - 135) % 360 + 360) % 360 > 315 ? 0 : ((a - 135) % 360 + 360) % 360) / 270) * 22);
+}
+dial.addEventListener('pointerdown', e => { touched = true; dial.setPointerCapture(e.pointerId); turn(e); });
+dial.addEventListener('pointermove', e => { if (dial.hasPointerCapture(e.pointerId)) turn(e); });
+setTemp(still ? 22 : 40);
+// opening gesture: cools by itself unless the visitor is already turning
+if (!still) { const t0 = performance.now() + 900; requestAnimationFrame(function cool(n) { if (touched) return; const t = clamp((n - t0) / 2600); setTemp(mix(40, 22, ease(t))); if (t < 1) requestAnimationFrame(cool); }); }
+
+/* Outdoor unit: the cooler you ask, the faster it spins */
+const blade = 'M0 0C22 -30 70 -70 34 -98C4 -108 -18 -60 0 0';
+$('#fans').innerHTML = [150, 410].map(x => `<g transform="translate(${x} 195)"><circle r="116" fill="#D7E4EC" stroke="#0E2233" stroke-width="5"/><g class="fan">${[0, 72, 144, 216, 288].map(a => `<path d="${blade}" transform="rotate(${a})" fill="#0E2233"/>`).join('')}<circle r="20" fill="#0E2233"/></g>${[40, 66, 92].map(r => `<circle r="${r}" fill="none" stroke="#fff" stroke-width="3"/>`).join('')}</g>`).join('');
+if (!still) {
+  let spin = 0, raf = 0, last = 0;
+  const go = n => { spin += Math.min(n - last, 50) * mix(.05, .75, (40 - temp.value) / 22); last = n; $$('.fan').forEach((f, i) => f.setAttribute('transform', `rotate(${spin * (i ? 1 : .93)})`)); raf = requestAnimationFrame(go); };
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(go); }).observe($('#fans'));
+}
+</script>
+</body>
+</html>
