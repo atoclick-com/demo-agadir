@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Élite by NK, centre de beauté à Agadir Bay (maquette)</title>
+<meta name="description" content="Maquette de site : Élite by NK, centre de beauté à Agadir Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Pink from their sign, brown from the hair in their videos. */
+:root { --bg: #F7BFD0; --ink: #3A1622; --btn: #C4134F; --btn-ink: #fff; --display: Changa, sans-serif; --body: Cairo, sans-serif; }
+.hero { position: relative; min-height: calc(100svh - 2rem); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+#hair { position: absolute; inset-block: 0; inset-inline-end: 0; width: 58%; height: 100%; cursor: ew-resize; touch-action: pan-y; }
+.top, .say { position: relative; z-index: 2; pointer-events: none; }
+.top > *, .say > * { pointer-events: auto; }
+.top { padding-inline-end: var(--pad); }
+.lang { background: #fff; padding: .5rem 1rem; }
+.say { width: 46%; padding: 1rem 0 5rem var(--pad); align-self: center; display: grid; gap: 1.4rem; }
+[dir=rtl] .say { padding: 1rem var(--pad) 5rem 0; }
+h1 { font-size: clamp(5rem, 15vw, 15rem); font-weight: 800; line-height: .78; letter-spacing: -.05em; color: #C4134F; }
+h1 small { display: block; font-size: .2em; letter-spacing: 0; line-height: 1.4; color: var(--ink); font-weight: 700; margin-top: .5em; }
+.hint { font-weight: 700; }
+.acts { background: #3A1622; color: #FFE9F0; }
+.acts dl { margin-top: 3rem; }
+.acts dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 3rem; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid #ffffff3d; }
+.acts dt { font: 700 clamp(1.8rem, 4.8vw, 4.2rem)/1.05 var(--display); color: #F58CAD; }
+[dir=rtl] .acts dt { line-height: 1.35; }
+.acts dd { margin: 0; }
+.word { background: #fff; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 5rem; align-items: end; }
+@media (max-width: 800px) { .hero { grid-template-rows: auto auto 1fr; gap: 1rem; } #hair { position: relative; inset: auto; grid-row: 3; align-self: end; width: 100%; height: 48svh; } .say { width: auto; padding: 0 var(--pad) !important; gap: 1rem; align-self: start; } h1 { font-size: 27vw; } .acts dl > div, .word { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" id="hero">
+    <canvas id="hair" aria-hidden="true"></canvas>
+    <header class="top"></header>
+    <div class="say">
+      <h1 dir="ltr">Élite<small>by NK, Agadir Bay</small></h1>
+      <p data-t="lead">Soin protéiné, coupe et manucure à côté du café Paul, tous les jours jusqu’à 21 h.</p>
+      <a class="btn" data-wa target="_blank" rel="noopener" data-t="cta">Réserver sur WhatsApp</a>
+      <p class="hint" data-t="hint">Passez la main dans les cheveux.</p>
+    </div>
+  </section>
+  <section class="sec acts">
+    <h2 data-t="wt">Ce qu’on vient chercher ici</h2>
+    <dl>
+      <div><dt data-t="a">Soin protéiné</dt><dd data-t="a2">Des cheveux plus lisses, plus doux et plus faciles à coiffer, même après séchage.</dd></div>
+      <div><dt data-t="b">Coupe et coiffage</dt><dd data-t="b2">Des longueurs nettes, qui bougent bien.</dd></div>
+      <div><dt data-t="c">Manucure</dt><dd data-t="c2">Une pose nette, dans la couleur que vous aimez.</dd></div>
+    </dl>
+  </section>
+  <section class="sec word">
+    <h2 data-t="rt">La gentillesse revient dans les avis autant que le travail</h2>
+    <p data-t="r">4,8 sur 5, 41 avis Google. Les clientes indiquent un budget de 100 à 400 DH.</p>
+  </section>
+</main>
+<script src="../shared/logic.js"></script>
+<script src="../shared/site.js"></script>
+<script>
+const day = [['10:00', '21:00']];
+startSite({
+  tel: '06 59 73 90 65', mobile: true, maps: 'Centre de beauté ÉLITE by NK Agadir bay', second: 'ar',
+  address: { fr: 'Technopol 1, magasin 19, à côté du café Paul, Agadir Bay', ar: 'تكنوبول 1، محل 19، بجانب مقهى Paul، أكادير باي' },
+  hours: { 0: day, 1: day, 2: day, 3: day, 4: day, 5: day, 6: day },
+  message: l => l === 'ar' ? 'السلام عليكم Élite by NK، أريد حجز موعد.' : 'Bonjour Élite by NK, je voudrais prendre rendez-vous.',
+  onLang: () => setTimeout(fit),
+  dict: {
+    lead: 'علاج البروتين والقص والمانيكير بجانب مقهى Paul، كل يوم حتى التاسعة ليلًا.', cta: 'احجزي عبر واتساب', hint: 'مرّري يدك على الشعر.',
+    wt: 'لماذا يأتين إلينا', a: 'علاج البروتين', a2: 'شعر أملس وأنعم وأسهل في التصفيف، حتى بعد التجفيف.', b: 'القص والتصفيف', b2: 'أطراف مرتبة وشعر يتحرك بخفة.', c: 'المانيكير', c2: 'عمل نظيف باللون الذي تحبينه.',
+    rt: 'اللطف يتكرر في التقييمات بقدر جودة العمل', r: '4,8 من 5، 41 تقييمًا على Google. تذكر الزبونات ميزانية بين 100 و400 درهم.',
+  },
+});
+
+/* Hair: each strand has a frizz value; the hand smooths it, then it slowly comes back. */
+const cv = $('#hair'), g = cv.getContext('2d');
+const N = 420, STEPS = 22;
+const strands = Array.from({ length: N }, (_, i) => ({ f: 1, s: Math.sin(i * 12.9898) * 43758.5453 % 1, tone: (i * 37) % 5 }));
+let W = 0, H = 0, swept = false, raf = 0, t0 = performance.now();
+function fit() {
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  wake();
+}
+const TONES = ['#2A120E', '#3B1A13', '#4A231A', '#5C2E20', '#6F3B28'];
+function draw(now) {
+  g.clearRect(0, 0, W, H);
+  g.lineCap = 'round';
+  strands.forEach((s, i) => {
+    const u = i / (N - 1), x0 = W * (0.12 + u * 0.8), len = H * (0.8 + 0.16 * Math.sin(u * Math.PI) + 0.03 * s.s);
+    const amp = s.f * W * 0.055, wave = 7 + s.s * 3;
+    g.beginPath();
+    for (let k = 0; k <= STEPS; k++) {
+      const v = k / STEPS, pull = (0.5 - u) * v * v * W * 0.1;
+      const x = x0 + pull + Math.sin(v * wave + s.s * 9 + now * 0.0006) * amp * v + Math.sin(now * 0.0009 + u * 4) * v * W * 0.006;
+      k ? g.lineTo(x, v * len - 6) : g.moveTo(x, -6);
+    }
+    g.lineWidth = W / N * 1.3 + 0.7;
+    g.strokeStyle = TONES[s.tone];
+    g.stroke();
+    // shine appears only on smooth hair
+    if (s.f < 0.6 && i % 2) {
+      g.strokeStyle = `rgba(255,205,170,${(0.6 - s.f) * 0.42 * (0.5 + 0.5 * Math.sin(u * 9))})`;
+      g.lineWidth = 1.4;
+      const y = H * (0.24 + 0.04 * Math.sin(i * 2.3) + 0.05 * Math.sin(u * Math.PI));
+      g.beginPath(); g.moveTo(x0 + (0.5 - u) * W * 0.008, y); g.lineTo(x0 + (0.5 - u) * W * 0.02, y + H * (0.05 + 0.1 * Math.abs(Math.sin(i * 1.7)))); g.stroke();
+    }
+  });
+}
+function smooth(x) {
+  strands.forEach((s, i) => { const d = Math.abs(W * (0.12 + i / (N - 1) * 0.8) - x); if (d < W * 0.1) s.f = Math.min(s.f, mix(0.03, 1, d / (W * 0.1))); });
+}
+function loop(now) {
+  const t = (now - t0 - 600) / 2600; // opening pass: one hand across half the hair
+  if (!still && t > 0 && !swept) { const to = ease(clamp(t)) * 0.62; strands.forEach((s, i) => { if (i / N < to) s.f = Math.min(s.f, 0.03); }); swept = t >= 1; }
+  strands.forEach(s => { s.f = Math.min(1, s.f + 0.0007); });
+  draw(now);
+  raf = seen && !still ? requestAnimationFrame(loop) : 0;
+}
+let seen = true;
+function wake() { if (still) { strands.forEach((s, i) => { s.f = i < N * .6 ? 0.03 : 1; }); draw(0); } else if (!raf) raf = requestAnimationFrame(loop); }
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(cv);
+cv.addEventListener('pointermove', e => smooth(e.clientX - cv.getBoundingClientRect().left));
+addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>
