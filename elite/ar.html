@@ -22,13 +22,71 @@
 
 <section class="film" data-fx="strands" data-photos="[&quot;https://images.unsplash.com/photo-1517931465348-90458682a9a6?auto=format&amp;fit=crop&amp;q=72&amp;w=1600&quot;,&quot;https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;q=72&amp;w=1600&quot;,&quot;https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;q=72&amp;w=1600&quot;]"><div class="frame">
 <img src="https://images.unsplash.com/photo-1517931465348-90458682a9a6?auto=format&amp;fit=crop&amp;q=72&amp;w=1600" srcset="https://images.unsplash.com/photo-1517931465348-90458682a9a6?auto=format&amp;fit=crop&amp;q=72&amp;w=700 700w, https://images.unsplash.com/photo-1517931465348-90458682a9a6?auto=format&amp;fit=crop&amp;q=72&amp;w=1100 1100w, https://images.unsplash.com/photo-1517931465348-90458682a9a6?auto=format&amp;fit=crop&amp;q=72&amp;w=1600 1600w, https://images.unsplash.com/photo-1517931465348-90458682a9a6?auto=format&amp;fit=crop&amp;q=72&amp;w=2200 2200w" sizes="100vw" alt="صالون شعر ومركز تجميل في أكادير باي" fetchpriority="high"><canvas aria-hidden="true"></canvas>
-<div class="open"><h1>Élite</h1><p>علاج البروتين والقص والمانيكير في أكادير باي، كل يوم حتى التاسعة ليلًا.</p><a class="btn" href="https://wa.me/212659739065?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%C3%89lite%20by%20NK%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF." target="_blank" rel="noopener">احجزي عبر واتساب</a></div>
+<div class="open"><h1>Élite</h1><p>علاج البروتين والقص والمانيكير في أكادير باي، كل يوم حتى التاسعة ليلًا.</p><a class="btn" href="#booking">احجزي موعدك</a></div>
 <div class="chap"><h2>ننظر أولًا</h2><p>إلى الشعر وطوله وما مرّ به من قبل.</p></div>
 <div class="chap"><h2>ثم تجلسين</h2><p>بجانب مقهى Paul، كل يوم حتى التاسعة ليلًا.</p></div>
 </div></section>
 <section class="sec intro"><h2>صالون شعر ومركز تجميل في أكادير باي</h2><div><p>Élite by NK مركز تجميل في أكادير باي، تكنوبول 1، بجانب مقهى Paul. الشعر يأتي أولًا: تمليس وعلاج بروتين وقص وبراشينغ.</p>
 <p>تصف زبونة شعرها بعد علاج البروتين بأنه أصبح أملس وأنعم وأسهل في التصفيف، حتى بعد التجفيف.</p>
 <p>الصالون مفتوح كل يوم من 10 إلى 21، فيمكنك المجيء بعد العمل.</p></div></section>
+<style>
+.booking { background: #3A1622; color: #FFE9F0; display: grid; grid-template-columns: 2fr 3fr; gap: 3rem 6rem; }
+.booking form { display: grid; gap: 1.8rem; }
+.booking fieldset { border: 0; padding: 0; min-width: 0; }
+.booking legend, .booking .f { font-weight: 700; }
+.booking legend { margin-bottom: .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; padding: .7rem 1.2rem; background: #ffffff1c; cursor: pointer; font-weight: 600; }
+.chips input:checked + span { background: #C4134F; color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+.booking .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.booking .f { display: grid; gap: .5rem; min-width: 0; }
+.booking .f input, .booking .f select { width: 100%; min-width: 0; font: inherit; font-weight: 400; padding: .8rem 1rem; border: 0; border-radius: 0; background: #FFE9F0; color: #3A1622; min-height: 3.2rem; }
+.booking .f :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.booking .btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; justify-self: start; }
+@media (max-width: 800px) { .booking { grid-template-columns: 1fr; } }
+</style>
+<section class="sec booking" id="booking">
+  <div><h2>موعدك</h2><p style="margin-top:1.2rem">اختاري ثم أرسلي الطلب على واتساب. الصالون يؤكد لك الساعة والثمن.</p></div>
+  <form id="book" data-wa="https://wa.me/212659739065?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%C3%89lite%20by%20NK%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF.">
+    <fieldset><legend>الخدمات</legend><div class="chips">
+      <label><input type="checkbox" name="svc" value="التمليس بالبروتين"><span>التمليس بالبروتين</span></label>
+      <label><input type="checkbox" name="svc" value="القص"><span>القص</span></label>
+      <label><input type="checkbox" name="svc" value="البراشينغ"><span>البراشينغ</span></label>
+      <label><input type="checkbox" name="svc" value="المانيكير"><span>المانيكير</span></label></div></fieldset>
+    <fieldset><legend>طول الشعر</legend><div class="chips">
+      <label><input type="radio" name="len" value="قصير"><span>قصير</span></label>
+      <label><input type="radio" name="len" value="متوسط" checked><span>متوسط</span></label>
+      <label><input type="radio" name="len" value="طويل"><span>طويل</span></label></div></fieldset>
+    <div class="row">
+      <label class="f">اليوم<input type="date" name="day" required></label>
+      <label class="f">الساعة<select name="time"></select></label></div>
+    <div class="row">
+      <label class="f">اسمك<input name="who" required maxlength="60" autocomplete="name"></label>
+      <label class="f">ملاحظة (اختياري)<input name="note" maxlength="200"></label></div>
+    <button class="btn">أرسلي على واتساب</button>
+  </form>
+</section>
+<script>addEventListener('DOMContentLoaded', () => {
+const form = $('#book'), first = form.elements.svc[0], ar = document.documentElement.lang === 'ar';
+const L = ar ? { hi: 'السلام عليكم Élite by NK، أريد حجز موعد.', svc: 'الخدمات', len: 'طول الشعر', day: 'اليوم', time: 'الساعة', who: 'الاسم', note: 'ملاحظة', pick: 'اختاري خدمة واحدة على الأقل.' }
+  : { hi: 'Bonjour Élite by NK, je voudrais un rendez-vous.', svc: 'Prestations', len: 'Longueur', day: 'Jour', time: 'Heure', who: 'Nom', note: 'Remarque', pick: 'Choisissez au moins une prestation.' };
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca' }).format(new Date());
+form.elements.day.min = today;
+// Open 10:00 to 21:00: last slot offered is 20:00.
+form.elements.time.innerHTML = Array.from({ length: 21 }, (_, i) => `${10 + Math.floor(i / 2)}:${i % 2 ? '30' : '00'}`).map(h => `<option${h === '18:00' ? ' selected' : ''}>${h}</option>`).join('');
+form.addEventListener('change', () => first.setCustomValidity(''));
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(form), svc = f.getAll('svc');
+  if (!svc.length) { first.setCustomValidity(L.pick); first.reportValidity(); return; }
+  const day = new Intl.DateTimeFormat(ar ? 'ar-MA' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(f.get('day')));
+  const note = f.get('note').trim();
+  const text = [L.hi, '', `${L.svc}: ${svc.join(ar ? '، ' : ', ')}`, `${L.len}: ${f.get('len')}`, `${L.day}: ${day}`, `${L.time}: ${f.get('time')}`, `${L.who}: ${f.get('who').trim()}`, ...(note ? [`${L.note}: ${note}`] : [])].join('\n');
+  window.open(form.dataset.wa.split('?')[0] + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+});
+});</script>
 
 <section class="svc" aria-label="خدماتنا"><article><img src="https://images.unsplash.com/photo-1643604366389-97233678a75f?auto=format&amp;fit=crop&amp;q=72&amp;w=1600" srcset="https://images.unsplash.com/photo-1643604366389-97233678a75f?auto=format&amp;fit=crop&amp;q=72&amp;w=700 700w, https://images.unsplash.com/photo-1643604366389-97233678a75f?auto=format&amp;fit=crop&amp;q=72&amp;w=1100 1100w, https://images.unsplash.com/photo-1643604366389-97233678a75f?auto=format&amp;fit=crop&amp;q=72&amp;w=1600 1600w, https://images.unsplash.com/photo-1643604366389-97233678a75f?auto=format&amp;fit=crop&amp;q=72&amp;w=2200 2200w" sizes="100vw" alt="التمليس بالبروتين في أكادير" loading="lazy"><h3>التمليس بالبروتين</h3><p>حجم أقل وشعر أنعم وتصفيف أسرع.</p></article>
 <article><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;q=72&amp;w=1600" srcset="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;q=72&amp;w=700 700w, https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;q=72&amp;w=1100 1100w, https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;q=72&amp;w=1600 1600w, https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;q=72&amp;w=2200 2200w" sizes="100vw" alt="القص والبراشينغ" loading="lazy"><h3>القص والبراشينغ</h3><p>قصة يسهل ترتيبها في البيت.</p></article>
@@ -36,7 +94,7 @@
 <section class="sec quote dark"><p>زبونة تصف شعرًا أملس وأنعم وأسهل في التصفيف، حتى بعد التجفيف.</p><p>4,8 من 5، 41 تقييمًا على Google</p></section>
 <section class="sec faq"><h2>أسئلة شائعة</h2><div><details><summary>أين يوجد الصالون؟</summary><p>في تكنوبول 1، محل 19، أكادير باي. بجانب مقهى Paul مباشرة.</p></details>
 <details><summary>كم يدوم التمليس بالبروتين؟</summary><p>من شهرين إلى أربعة أشهر عادةً، حسب المنتج وعدد مرات الغسل.</p></details>
-<details><summary>كيف أحجز؟</summary><p>عبر واتساب أو الهاتف: 06 59 73 90 65.</p></details></div></section>
+<details><summary>كيف أحجز؟</summary><p>املئي نموذج الحجز في هذه الصفحة وسيجهّز رسالتك على واتساب، أو اتصلي على 06 59 73 90 65.</p></details></div></section>
 <section class="sec contact" id="contact"><div><h2>زورونا</h2><a class="bigtel" href="tel:+212659739065" dir="ltr">06 59 73 90 65</a><p>تكنوبول 1، محل 19، بجانب مقهى Paul، أكادير باي</p>
 <div class="go"><a class="btn" href="https://wa.me/212659739065?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%C3%89lite%20by%20NK%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF." target="_blank" rel="noopener">واتساب</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Centre%20de%20beaut%C3%A9%20%C3%89LITE%20by%20NK%20Agadir%20bay" target="_blank" rel="noopener">الطريق إلينا</a></div></div>
 <div><p id="status" data-open="مفتوح الآن" data-shut="مغلق الآن" data-hours="{&quot;0&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]],&quot;1&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]],&quot;2&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]],&quot;3&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]],&quot;4&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]],&quot;5&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]],&quot;6&quot;:[[&quot;10:00&quot;,&quot;21:00&quot;]]}"></p><table><tr><th scope="row">الاثنين إلى الأحد</th><td><span dir="ltr">10:00 – 21:00</span></td></tr></table></div></section>
