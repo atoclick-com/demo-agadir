@@ -34,6 +34,7 @@ button, input { font: inherit; color: inherit; }
 .open p { font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 30em; }
 .chap { opacity: 0; visibility: hidden; }
 .chap h2 { font-size: clamp(2.8rem, 8.5vw, 8rem); line-height: .95; max-width: 11em; }
+[dir=rtl] .chap h2 { line-height: 1.35; }
 .chap p { font-size: clamp(1.1rem, 1.7vw, 1.4rem); margin-top: 1rem; }
 .plain { height: auto; }
 .plain .frame { position: relative; }
