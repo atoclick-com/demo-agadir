@@ -1,0 +1,10 @@
+const assert = require('node:assert');
+const { isOpen, groupDays, agadirNow } = require('./logic.js');
+const split = [['08:30', '12:30'], ['14:30', '19:00']];
+const h = { 1: split, 2: split, 3: split, 4: [['08:30', '19:00']], 5: split, 6: [['09:00', '13:00']] };
+assert(isOpen(h, 1, 510) && !isOpen(h, 1, 780) && isOpen(h, 1, 870) && !isOpen(h, 1, 1140));
+assert(isOpen(h, 4, 780) && !isOpen(h, 0, 600));
+assert.deepStrictEqual(groupDays(h).map(r => [r.from, r.to]), [[1, 3], [4, 4], [5, 5], [6, 6], [0, 0]]);
+assert(isOpen({ 0: [['00:00', '24:00']] }, 0, 1439));
+assert.strictEqual(agadirNow(new Date('2026-12-28T12:00:00Z')).day, 1);
+console.log('ok');
