@@ -71,13 +71,13 @@
   <script>addEventListener('DOMContentLoaded', () => {
 const SIGNS = [
   { svg: '<path d="M30 3h40l27 27v40L70 97H30L3 70V30z" fill="#C8102E" stroke="#fff" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,Arial" font-weight="900" font-size="28" fill="#fff">STOP</text>', good: 0,
-    fr: ['Je m’arrête complètement, puis je cède le passage', 'Je ralentis et je passe', 'Je m’arrête seulement s’il y a une voiture'], ar: ['كنوقف كامل ومن بعد كنعطي الأسبقية', 'كننقص السرعة وكندوز', 'كنوقف غير إلا كانت شي طوموبيل'] },
+    fr: ['Je m’arrête complètement, puis je cède le passage', 'Je ralentis et je passe', 'Je m’arrête seulement s’il y a une voiture'], ar: ['أقف تمامًا ثم أعطي الأسبقية', 'أخفف السرعة وأمر', 'أقف فقط إذا كانت هناك سيارة'] },
   { svg: '<circle cx="50" cy="50" r="47" fill="#C8102E"/><rect x="18" y="41" width="64" height="18" fill="#fff"/>', good: 1,
-    fr: ['Stationnement interdit', 'Sens interdit', 'Route barrée aux piétons'], ar: ['ممنوع الوقوف', 'ممنوع الدخول من هاد الجهة', 'ممنوع على الراجلين'] },
+    fr: ['Stationnement interdit', 'Sens interdit', 'Route barrée aux piétons'], ar: ['ممنوع الوقوف', 'ممنوع المرور في هذا الاتجاه', 'ممنوع على الراجلين'] },
   { svg: '<path d="M50 92L4 10h92z" fill="#fff" stroke="#C8102E" stroke-width="11" stroke-linejoin="round"/>', good: 2,
-    fr: ['Danger, virage', 'J’ai la priorité', 'Je cède le passage'], ar: ['خطر، فيراج', 'عندي الأسبقية', 'كنعطي الأسبقية'] },
+    fr: ['Danger, virage', 'J’ai la priorité', 'Je cède le passage'], ar: ['خطر، منعرج', 'لي الأسبقية', 'أعطي الأسبقية'] },
 ];
-const QUIZ = { fr: { ok: 'Exact.', no: 'Pas tout à fait. La bonne réponse est en vert.' }, ar: { ok: 'صحيح.', no: 'ماشي هي. الجواب الصحيح بالخضر.' } };
+const QUIZ = { fr: { ok: 'Exact.', no: 'Pas tout à fait. La bonne réponse est en vert.' }, ar: { ok: 'صحيح.', no: 'ليس تمامًا. الجواب الصحيح بالأخضر.' } };
 let q = 0; const lang = document.documentElement.lang;
 function ask() {
   const s = SIGNS[q];

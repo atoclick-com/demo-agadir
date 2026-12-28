@@ -70,7 +70,7 @@
 </section>
 <script>addEventListener('DOMContentLoaded', () => {
 const form = $('#book'), first = form.elements.svc[0], ar = document.documentElement.lang === 'ar';
-const L = ar ? { hi: 'السلام عليكم Élite by NK، بغيت رونديفو.', svc: 'الخدمات', len: 'طول الشعر', day: 'النهار', time: 'الساعة', who: 'السمية', note: 'ملاحظة', pick: 'ختاري خدمة وحدة على الأقل.' }
+const L = ar ? { hi: 'السلام عليكم Élite by NK، أريد حجز موعد.', svc: 'الخدمات', len: 'طول الشعر', day: 'اليوم', time: 'الساعة', who: 'الاسم', note: 'ملاحظة', pick: 'اختاري خدمة واحدة على الأقل.' }
   : { hi: 'Bonjour Élite by NK, je voudrais un rendez-vous.', svc: 'Prestations', len: 'Longueur', day: 'Jour', time: 'Heure', who: 'Nom', note: 'Remarque', pick: 'Choisissez au moins une prestation.' };
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca' }).format(new Date());
 form.elements.day.min = today;

@@ -92,8 +92,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 <script>addEventListener('DOMContentLoaded', () => {
 const WHATSAPP_NUMBER = ''; // e.g. '2126XXXXXXXX'. Empty: the visitor picks the chat.
 const ar = document.documentElement.lang === 'ar', view = $('#configView');
-const NAMES = ar ? { pearl: 'لاكي بيض', beech: 'زان', oak: 'بلوط', walnut: 'جوز' } : { pearl: 'Laqué perle', beech: 'Hêtre', oak: 'Chêne', walnut: 'Noyer' };
-const text = (f, w, up) => ar ? `السلام عليكم Prima Bois، بغيت الثمن ديال كوزينة.\nالعرض: ${w} سم\nاللون: ${f}\nالماريوات الفوقانيين: ${up ? 'إيه' : 'لا'}` : `Bonjour Prima Bois, je voudrais un devis pour une cuisine.\nLargeur : ${w} cm\nFinition : ${f}\nMeubles hauts : ${up ? 'oui' : 'non'}`;
+const NAMES = ar ? { pearl: 'لاكيه لؤلؤي', beech: 'زان', oak: 'بلوط', walnut: 'جوز' } : { pearl: 'Laqué perle', beech: 'Hêtre', oak: 'Chêne', walnut: 'Noyer' };
+const text = (f, w, up) => ar ? `السلام عليكم Prima Bois، أريد عرض ثمن لمطبخ.\nالعرض: ${w} سم\nاللون: ${f}\nخزائن علوية: ${up ? 'نعم' : 'لا'}` : `Bonjour Prima Bois, je voudrais un devis pour une cuisine.\nLargeur : ${w} cm\nFinition : ${f}\nMeubles hauts : ${up ? 'oui' : 'non'}`;
 document.documentElement.style.setProperty('--grain', makeGrain(false));
 $('#swatches').innerHTML = Object.entries(FINISHES).map(([id, f], i) => `<label class="swatch"><input type="radio" name="finish" value="${id}" ${i ? '' : 'checked'}><i style="--col:${f.front};--tex:${f.grain ? 'var(--grain)' : 'none'}"></i>${NAMES[id]}</label>`).join('');
 let yaw = -28, preview;
