@@ -16,3 +16,12 @@ function onProgress(el, draw) {
 }
 const status = $('#status');
 if (status) { const now = agadirNow(); status.textContent = isOpen(JSON.parse(status.dataset.hours), now.day, now.minutes) ? status.dataset.open : status.dataset.shut; }
+
+// Sentence to complete: the button always carries the sentence as it reads on screen.
+if ($('.say')) {
+  const link = $('[data-say]'), form = $('.fill'), base = link.href.split('?')[0], input = $('.fill input'), local = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const day = v => (v ? new Intl.DateTimeFormat(document.documentElement.lang === 'ar' ? 'ar-MA-u-nu-latn' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(v + 'T12:00')) : '…');
+  const update = () => { link.href = `${base}?text=${encodeURIComponent([...form.children].map(x => (x.type === 'date' ? day(x.value) : x.value ?? x.textContent)).join(''))}`; };
+  if (input) { input.min = local(new Date()); input.value = local(new Date(Date.now() + 7 * 864e5)); }
+  form.addEventListener('input', update); form.addEventListener('submit', e => e.preventDefault()); update();
+}
