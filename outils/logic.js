@@ -22,8 +22,12 @@ const Logic = (() => {
     return { lines: priced, sheets, total, cost, free: sum(priced.filter(l => l.free), l => l.total) };
   };
   const quadsLeft = (rides, day, time, fleet, except) => fleet - sum(rides.filter(r => r.day === day && r.time === time && r.id !== except), r => r.quads);
+  // The booking that keeps an outfit busy on that day, counting the days it needs to come back and be cleaned.
+  const outfitTaken = (bookings, outfit, day, gap, except) => bookings.find(b => b.id !== except && b.outfits.includes(outfit) && Math.abs(diff(b.day, day)) <= gap);
+  // Monthly fees that should have been paid by today, the next one being due on `next`.
+  const monthsDue = (next, today) => { let n = 0; while (addMonths(next, n) <= today) n++; return n; };
   // Splits a total by percentages; the last part takes the rounding.
   const split = (total, parts) => parts.map((p, i) => (i < parts.length - 1 ? Math.round((total * p) / 100) : total - sum(parts.slice(0, -1), q => Math.round((total * q) / 100))));
-  return { iso, addDays, addMonths, diff, phone, sum, surface, quote, quadsLeft, split };
+  return { iso, addDays, addMonths, diff, phone, sum, surface, quote, quadsLeft, outfitTaken, monthsDue, split };
 })();
 if (typeof module !== 'undefined') module.exports = Logic;

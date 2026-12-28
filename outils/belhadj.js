@@ -1,4 +1,4 @@
-// Auto École Belhadj: hours, payments and exams of each student.
+// Driving schools: hours, payments and exams of each student.
 const EXAMS = [['', ['Pas encore de date', 'لا يوجد موعد بعد']], ['code', ['Code', 'الكود']], ['drive', ['Conduite', 'السياقة']]];
 const examName = s => pick(EXAMS.find(e => e[0] === s.exam)[1]).toLowerCase(), restOf = s => Math.max(0, s.price - s.paid), examIn = s => (s.exam && s.examDay ? diff(today(), s.examDay) : NaN);
 const FIELDS = [
@@ -13,7 +13,7 @@ const payText = s => L(`Bonjour ${s.name}, il reste ${dh(restOf(s))} à régler 
 const card = s => { const n = examIn(s), cells = Math.min(40, Math.ceil(s.hours)); return `<div class="item" data-q="${esc([s.name, s.phone].join(' '))}"><h3>${esc(s.name)}<span><bdi>${s.done} / ${s.hours} h</bdi></span></h3><div class="bar" aria-hidden="true">${Array.from({ length: cells }, (_, i) => `<i class="${i < (s.done / s.hours) * cells ? 'on' : ''}"></i>`).join('')}</div>
 <p>${restOf(s) ? `${L('Reste', 'الباقي')} <b>${dh(restOf(s))}</b>` : L('Tout est payé', 'كل شيء مدفوع')}${n >= 0 ? `. ${L('Examen de', 'امتحان')} ${examName(s)} ${late(n)}` : ''}</p>
 <div class="row">${act('hour', s.id, L('+1 heure', '+ ساعة'), 'btn')}${act('pay', s.id, L('Paiement', 'دفعة'))}${act('edit', s.id, L('Modifier', 'تعديل'))}</div>
-<div class="row">${n >= 0 ? `<a class="link" target="_blank" rel="noopener" href="${esc(wa(s.phone, examText(s)))}">${L('Rappeler l’examen', 'ذكّره بالامتحان')}</a>` : ''}${restOf(s) ? `<a class="link" target="_blank" rel="noopener" href="${esc(wa(s.phone, payText(s)))}">${L('Rappeler le reste', 'ذكّره بالباقي')}</a>` : ''}</div></div>`; };
+<div class="row">${n >= 0 ? `${waLink(s.phone, examText(s), L('Rappeler l’examen', 'ذكّره بالامتحان'))}` : ''}${restOf(s) ? `${waLink(s.phone, payText(s), L('Rappeler le reste', 'ذكّره بالباقي'))}` : ''}</div></div>`; };
 tool({
   seed() {
     const t = today(), s = (id, name, done, paid, exam = '', d = 0) => ({ id, name, phone: '', hours: 20, done, price: 3000, paid, exam, examDay: exam ? addDays(t, d) : '' });
@@ -29,6 +29,6 @@ tool({
     add() { openForm({ title: L('Nouvel élève', 'تلميذ جديد'), fields: FIELDS, value: { price: db.settings.price, hours: db.settings.hours }, save: check }); },
     edit(id) { const v = byId('students', id); openForm({ title: v.name, fields: FIELDS, value: v, save: check, remove: () => drop('students', id) }); },
     hour(id) { const s = byId('students', id); if (patch('students', id, { done: s.done + 1 })) toast(L(`${s.name} : ${s.done + 1} h sur ${s.hours}.`, `${s.name}: ${s.done + 1} من ${s.hours} ساعة.`)); },
-    pay(id) { const s = byId('students', id); openForm({ title: L(`Paiement de ${s.name}`, `دفعة ${s.name}`), fields: [{ k: 'amount', l: [`Montant reçu (reste ${dh(restOf(s))})`, `المبلغ (الباقي ${dh(restOf(s))})`], type: 'number', min: 1, req: true }], save: v => (v.amount > restOf(s) ? L('Ce montant dépasse le reste.', 'المبلغ أكبر من الباقي.') : patch('students', id, { paid: s.paid + v.amount }))}); },
+    pay(id) { payForm('students', id, restOf); },
   },
 });

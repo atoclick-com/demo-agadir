@@ -1,4 +1,4 @@
-// Shared shell of the eight tools: storage on this phone, two languages, forms, WhatsApp links, PDF.
+// Shared shell of the tools: storage on this phone, two languages, forms, WhatsApp links, PDF.
 const SHOP = JSON.parse(document.getElementById('shop').textContent);
 const KEY = 'atoclick-' + SHOP.slug, LANG_KEY = KEY + '-lang';
 const { iso, addDays, addMonths, diff, phone, sum } = Logic;
@@ -8,12 +8,14 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
 let lang = read(LANG_KEY) || (/[?&]l=fr/.test(location.search) ? 'fr' : 'ar');
 const L = (fr, ar) => (lang === 'ar' ? ar : fr);
+const colon = () => L('\u00a0: ', ': ');
 const pick = v => (Array.isArray(v) ? L(...v) : v);
 const num = n => Math.round(Number(n) || 0).toLocaleString('fr-FR').replace(/\s/g, '\u00a0'); // a plain space would flip 1 600 into 600 1 in Arabic
 const dh = n => `${num(n)} ${L('DH', 'درهم')}`;
 const day = (d, o = { day: 'numeric', month: 'long' }) => (d ? new Intl.DateTimeFormat(L('fr-FR', 'ar-MA-u-nu-latn'), o).format(new Date(d + 'T12:00')) : '');
 const wa = (tel, text) => `https://wa.me/${phone(tel)}?text=${encodeURIComponent(text)}`;
 const waBtn = (tel, text, label, act = '') => `<a class="btn" target="_blank" rel="noopener" href="${esc(wa(tel, text))}" ${act}>${label}</a>`;
+const waLink = (tel, text, label) => `<a class="link" target="_blank" rel="noopener" href="${esc(wa(tel, text))}">${label}</a>`;
 const act = (name, id, label, cls = 'link') => `<button type="button" class="${cls}" data-do="${name}" data-id="${esc(id)}">${label}</button>`;
 const days = n => L(`${n} j`, n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? `${n} أيام` : `${n} يومًا`);
 const late = n => (n < 0 ? L(`${-n} j de retard`, `متأخر ${days(-n)}`) : n === 0 ? L('aujourd’hui', 'اليوم') : L(`dans ${n} j`, `بعد ${days(n)}`));
@@ -35,7 +37,7 @@ const byId = (coll, id) => db[coll].find(x => x.id === id);
 function control(f, v) {
   const a = `id="f-${f.k}" name="${f.k}" ${f.req ? 'required' : ''}`;
   if (f.type === 'select') return `<select ${a}>${(typeof f.opts === 'function' ? f.opts() : f.opts).map(([o, l]) => `<option value="${esc(o)}" ${String(o) === String(v) ? 'selected' : ''}>${esc(pick(l))}</option>`).join('')}</select>`;
-  if (f.type === 'textarea') return `<textarea ${a} rows="3">${esc(v)}</textarea>`;
+  if (f.type === 'textarea') return `<textarea ${a} rows="3" dir="auto">${esc(v)}</textarea>`;
   if (f.type === 'number') return `<input ${a} type="number" inputmode="decimal" min="${f.min ?? 0}" ${f.max ? `max="${f.max}"` : ''} step="${f.step || 'any'}" value="${esc(v)}" dir="ltr">`;
   return `<input ${a} type="${f.type || 'text'}" value="${esc(v)}" ${f.type && f.type !== 'text' ? 'dir="ltr"' : 'dir="auto"'} maxlength="200">`;
 }
@@ -51,6 +53,11 @@ function openForm({ title, fields, value = {}, save, remove }) {
   $('[data-close]', d).onclick = () => d.close();
   if (remove) $('[data-remove]', d).onclick = () => { if (confirm(L('Supprimer définitivement ?', 'حذف نهائي؟'))) { d.close(); remove(); } };
   d.showModal();
+}
+// rest(record) is what is still owed. A payment above it is refused.
+function payForm(coll, id, rest) {
+  const x = byId(coll, id);
+  openForm({ title: L(`Paiement de ${x.name}`, `دفعة ${x.name}`), fields: [{ k: 'amount', l: [`Montant reçu (reste ${dh(rest(x))})`, `المبلغ (الباقي ${dh(rest(x))})`], type: 'number', min: 1, req: true }], save: v => (v.amount > rest(x) ? L('Ce montant dépasse le reste.', 'المبلغ أكبر من الباقي.') : patch(coll, id, { paid: x.paid + v.amount })) });
 }
 
 function settingsView() {
