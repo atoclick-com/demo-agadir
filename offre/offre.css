@@ -52,7 +52,7 @@ details p { padding-bottom: 1.2rem; }
 footer { background: var(--dark); color: var(--light); padding-block: 1.5rem; font-size: .95rem; }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; } .split > div { padding-bottom: 0; } .phone { max-height: 25rem; width: 17rem; }
-  .days thead { display: none; } .days tr, .days td, .days th { display: block; width: auto; } .days tbody td { padding: 1.1rem 0 .3rem; text-decoration: line-through; text-decoration-thickness: 1px; } .days tbody th { padding: 0 0 1.2rem; }
+  .days thead { display: none; } .days tr, .days td, .days th { display: block; width: auto; } .days tbody td { padding: 1.1rem 0 .3rem; } .days tbody th { padding: 0 0 1.2rem; } .days [data-l]::before { content: attr(data-l); display: block; font-size: .95rem; font-weight: 400; }
   .qr { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
